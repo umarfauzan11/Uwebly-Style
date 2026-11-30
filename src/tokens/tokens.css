@@ -122,3 +122,94 @@ body.navbar-auto-slim {
   --shadow-lg: none;
   --shadow-modal: none;
 }
+
+[data-theme="color-blind"] {
+  color-scheme: light;
+  --bg-color: #ffffff;
+  --bg-black: #000000;
+  --bg-black-50: #000000ab;
+  --bg-color-0: #ffffff00;
+  --bg-color-100: #ffffffec;
+  --bg-secondary: #f2f2f2;
+  --bg-color-gradient: linear-gradient(
+    311deg,
+    rgba(224, 236, 255, 1) 0%,
+    rgba(255, 255, 255, 1) 100%
+  );
+  --bg-color-share: linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  --bg-color-blur: #ffffffa8;
+  --bg-color-onboard: #ffffff;
+  --text-color: #0a0a0a;
+  --text-secondary: #4a4a4a;
+  --text-muted: #767676;
+  --secondary-color: var(--text-secondary);
+  --accent: #0072b2;
+  --badge-message: #d55e00;
+  --card-bg: #e8e8e8;
+  --border: #c8c8c8;
+  --input-bg: #f2f2f2;
+  --bar-badge: #d0d0d0;
+  --bg-photo-profile: #4a4a4af5;
+  --hover-bg: #e6e6e6;
+  --danger: #d55e00;
+  --danger-hover: #a34700;
+  --check-bar-1: #c8c8c84f;
+  --check-bar-2: #c8c8c84f;
+  --skeleton-bg: #dcdcdc;
+  --skeleton-shimmer: #eeeeee;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-modal: none;
+}
+
+[data-theme="color-blind-dark"] {
+  color-scheme: dark;
+  --bg-color: #121212;
+  --bg-black: #000000;
+  --bg-black-50: #000000ab;
+  --bg-color-0: #05050500;
+  --bg-color-100: #0f0f0fec;
+  --bg-secondary: #1e1e1e;
+  --bg-color-gradient: linear-gradient(
+    311deg,
+    rgba(20, 40, 70, 1) 0%,
+    rgba(26, 26, 26, 1) 100%
+  );
+  --bg-color-share: linear-gradient(
+    0deg,
+    rgba(18, 18, 18, 1) 0%,
+    rgba(18, 18, 18, 1) 57%,
+    rgba(18, 18, 18, 0) 100%
+  );
+  --bg-color-blur: #121212b9;
+  --bg-color-onboard: #000000;
+  --text-color: #f5f5f5;
+  --text-secondary: #b8b8b8;
+  --text-muted: #8a8a8a;
+  --secondary-color: var(--text-secondary);
+  --accent: #56b4e9;
+  --badge-message: #e69f00;
+  --card-bg: #2a2a2a;
+  --border: #3d3d3d;
+  --input-bg: #1e1e1e;
+  --bar-badge: #4a4a4a;
+  --bg-photo-profile: #4a4a4af5;
+  --hover-bg: #262626;
+  --danger: #e69f00;
+  --danger-hover: #ffb733;
+  --check-bar-1: #c8c8c84f;
+  --check-bar-2: #c8c8c84f;
+  --skeleton-bg: #262626;
+  --skeleton-shimmer: #363636;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-modal: none;
+}
