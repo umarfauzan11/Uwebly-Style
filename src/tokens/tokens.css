@@ -1,6 +1,8 @@
 :root {
   color-scheme: light;
   --bg-color: #ffffff;
+  --bg-black: #000000;
+  --bg-black-50: #000000ab;
   --bg-color-0: #ffffff00;
   --bg-color-100: #ffffffec;
   --bg-secondary: #f4f4f5;
@@ -77,6 +79,8 @@ body.navbar-auto-slim {
 [data-theme="dark"] {
   color-scheme: dark;
   --bg-color: #121212;
+  --bg-black: #000000;
+  --bg-black-50: #000000ab;
   --bg-color-0: #05050500;
   --bg-color-100: #0f0f0fec;
   --bg-secondary: #1e1e1e;
