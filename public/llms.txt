@@ -18,9 +18,12 @@ When generating HTML, JSX, or CSS for any application within the Bmdu Ecosystem,
    - Border lines must strictly use `var(--border)` (Light: `#e0e0e0`, Dark: `#333333`).
    - NEVER colorize card or panel container borders with `var(--accent)`.
 
-4. **Dual Theme (Light & Dark)**:
-   - Theme is toggled via `data-theme="light"` or `data-theme="dark"` on `document.documentElement` (`<html data-theme="...">`).
-   - Standard accent color is `#ff42f2` across both themes.
+4. **Multi Theme (Light, Dark & Color-Blind)**:
+   - Theme is controlled via `data-theme="light" | "dark" | "color-blind" | "color-blind-dark"` on `document.documentElement` (`<html data-theme="...">`).
+   - Standard accent color is `#ff42f2` across light/dark, and high-contrast accessible blue in color-blind themes.
+
+5. **Safe External Adoption**:
+   - Sidebar `<main>` layout offset only activates when `.main-nav` exists or `.uwebly-main` is used explicitly, so external sites using `<main>` are unaffected.
 
 ---
 
@@ -28,11 +31,11 @@ When generating HTML, JSX, or CSS for any application within the Bmdu Ecosystem,
 
 ### Production CDN Tags
 ```html
-<!-- Uwebly Style 3.0 CSS -->
+<!-- Uwebly Style 3.1 CSS -->
 <link
   rel="stylesheet"
   href="https://style.uwebly.com/uwebly3.min.css"
-  integrity="sha384-BbkDiRn9IiYi67jlWkpv3YsEWZ0waKl582XgXCqfsEIrw6zT8i9cC//UIMs0xa8/"
+  integrity="sha384-IfX1vLgkTwg0qWxSNmHM9r+fvNlMelq84+rk9d/KtwSPnLBib9N2EXuelKPEjPj/"
   crossorigin="anonymous"
 />
 
@@ -40,7 +43,7 @@ When generating HTML, JSX, or CSS for any application within the Bmdu Ecosystem,
 <script
   type="module"
   src="https://style.uwebly.com/uwebly.min.js"
-  integrity="sha384-wITgPxV4ePOzfIoUFLy7jYeeyRNOqG2CF9iroLYpo8Gt7CsWEqNTK94ZT6QQ6m0G"
+  integrity="sha384-qvwmS7W80KEEmKoCf3ZvptJCXEeBK/YIa89JsPxri1IZg1Qh9MX9Q3pp6ZaIN6QE"
   crossorigin="anonymous"
 ></script>
 ```
@@ -204,52 +207,106 @@ Expandable accordion with 180° chevron rotation.
 
 ---
 
-### 5. Buttons & Chips
+### 5. Standard Buttons (.uwebly-btn)
 ```html
-<!-- Primary / Login Button -->
-<button class="ee-login-btn">Log In</button>
-
-<!-- Interactive Follow Button -->
-<button class="sidebar-follow-btn">Follow</button>
-<button class="sidebar-follow-btn following">Following</button>
-
-<!-- Neutral Secondary Button -->
-<button class="notfound-button">Secondary Action</button>
-
-<!-- Destructive Danger Button -->
-<button class="report-btn-submit">Delete Post</button>
+<div class="uwebly-btn-group">
+  <button class="uwebly-btn uwebly-btn-primary">Primary</button>
+  <button class="uwebly-btn uwebly-btn-accent">Accent CTA</button>
+  <button class="uwebly-btn uwebly-btn-secondary">Secondary</button>
+  <button class="uwebly-btn uwebly-btn-outline">Outline</button>
+  <button class="uwebly-btn uwebly-btn-ghost">Ghost</button>
+  <button class="uwebly-btn uwebly-btn-danger">Delete</button>
+</div>
+<!-- Sizes: .uwebly-btn-sm, .uwebly-btn-lg, .uwebly-btn-icon, .uwebly-btn-block -->
 ```
 
 ---
 
-### 6. User Squircle Avatar & Mention Dropdown
+### 6. Form Controls & Switch
 ```html
-<!-- Squircle Avatar (40% radius) -->
-<img src="/avatar.jpg" alt="User" style="width: 40px; height: 40px; border-radius: 40%; border: 1px solid var(--border);" />
-
-<!-- Search Input Wrapper -->
-<div class="search-wrapper">
-  <span class="search-icon">🔍</span>
-  <input type="text" placeholder="Search..." />
+<div class="uwebly-field">
+  <label class="uwebly-label">Email</label>
+  <input type="email" class="uwebly-input" placeholder="name@org.com" />
+  <span class="uwebly-help">Use your organization email.</span>
 </div>
 
-<!-- Mention List Item -->
-<div class="mention-item active">
-  <img src="/avatar.jpg" class="mention-avatar" alt="Avatar" />
-  <div class="mention-info">
-    <span class="mention-name">UFauzan</span>
-    <span class="mention-usertag">@umarfauzan11</span>
+<label class="uwebly-switch">
+  <input type="checkbox" checked />
+  <span class="uwebly-switch-track"><span class="uwebly-switch-thumb"></span></span>
+  <span class="uwebly-switch-label">Enable Feature</span>
+</label>
+```
+*Other form classes*: `.uwebly-textarea`, `.uwebly-select`, `.uwebly-checkbox`, `.uwebly-radio`, `.is-invalid`, `.uwebly-error-text`.
+
+---
+
+### 7. Cards, Squircle Avatar (.uwebly-avatar) & Empty State
+```html
+<img src="/avatar.jpg" class="uwebly-avatar uwebly-avatar-md" alt="User" />
+
+<div class="uwebly-card uwebly-card-flat">
+  <div class="uwebly-card-header">
+    <div>
+      <h4 class="uwebly-card-title">Card Title</h4>
+      <span class="uwebly-card-subtitle">Subtitle</span>
+    </div>
+  </div>
+  <div class="uwebly-card-body">Card content...</div>
+  <div class="uwebly-card-footer">
+    <button class="uwebly-btn uwebly-btn-primary uwebly-btn-sm">Save</button>
   </div>
 </div>
 ```
 
 ---
 
-### 7. Interactive Theme Toggle Button
+### 8. Tabs, Breadcrumb, Pagination & Data Table
 ```html
-<!-- Simply add data-uwebly-theme="toggle" -->
-<button data-uwebly-theme="toggle" class="notfound-button">
+<div class="uwebly-tabs">
+  <button class="uwebly-tab active" data-uwebly-toggle="tab" data-uwebly-target="#t1">Overview</button>
+  <button class="uwebly-tab" data-uwebly-toggle="tab" data-uwebly-target="#t2">Members</button>
+</div>
+<div>
+  <div id="t1" class="uwebly-tab-panel active">Tab 1 Content</div>
+  <div id="t2" class="uwebly-tab-panel">Tab 2 Content</div>
+</div>
+
+<div class="uwebly-table-wrap">
+  <table class="uwebly-table">
+    <thead><tr><th>Name</th><th>Role</th></tr></thead>
+    <tbody><tr><td>Usahlan</td><td>Founder</td></tr></tbody>
+  </table>
+</div>
+```
+
+---
+
+### 9. Feedback, Alerts, Progress, Spinner, Tooltip & Skeleton
+```html
+<div class="uwebly-alert uwebly-alert-info">
+  <div>
+    <h4 class="uwebly-alert-title">System Notice</h4>
+    <p class="uwebly-alert-desc">Flat border notice without drop shadow.</p>
+  </div>
+</div>
+
+<div class="uwebly-progress"><div class="uwebly-progress-bar" style="width: 65%"></div></div>
+<span class="uwebly-spinner"></span>
+<div class="uwebly-skeleton uwebly-skeleton-avatar"></div>
+<div class="uwebly-skeleton uwebly-skeleton-text"></div>
+```
+
+---
+
+### 10. Interactive Theme Toggle Button
+```html
+<!-- Toggle light/dark (or color-blind light/dark) -->
+<button data-uwebly-theme="toggle" class="uwebly-btn uwebly-btn-outline">
   Toggle Theme
+</button>
+<!-- Set explicit theme -->
+<button data-uwebly-theme="set" data-uwebly-value="color-blind" class="uwebly-btn uwebly-btn-outline">
+  Color-Blind Light
 </button>
 ```
 
@@ -261,7 +318,7 @@ The global `window.Uwebly` helper provides programmatic control:
 
 ```javascript
 // Theme
-Uwebly.setTheme('dark'); // 'light' | 'dark'
+Uwebly.setTheme('dark'); // 'light' | 'dark' | 'color-blind' | 'color-blind-dark'
 Uwebly.getTheme();       // returns current theme
 
 // Modal
@@ -272,6 +329,12 @@ Uwebly.hideModal('#myModal');
 Uwebly.showBottomSheet('#mySheet');
 Uwebly.hideBottomSheet('#mySheet');
 
-// Toast Notification
-Uwebly.toast('Changes saved successfully!', 3000);
+// Tabs
+Uwebly.showTab(document.querySelector('[data-uwebly-target="#t2"]'));
+
+// Toast Notification (Recommended: @bmdu_studio/shnjs)
+// npm install @bmdu_studio/shnjs  OR  https://unpkg.com/@bmdu_studio/shnjs/dist/index.global.js
+// Uwebly.toast() automatically delegates to window.shn() when @bmdu_studio/shnjs is loaded
+shn.success('Changes saved successfully!');
+Uwebly.toast('Changes saved successfully!', { duration: 3000, type: 'info' });
 ```

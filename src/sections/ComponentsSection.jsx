@@ -12,6 +12,11 @@ export function ComponentsSection({
   // Local tab state per card: 'preview' | 'code'
   const [activeCodeTabs, setActiveCodeTabs] = useState({
     buttons: 'preview',
+    forms: 'preview',
+    cards: 'preview',
+    tabsNav: 'preview',
+    table: 'preview',
+    feedback: 'preview',
     dropdown: 'preview',
     accordion: 'preview',
     modals: 'preview',
@@ -19,6 +24,12 @@ export function ComponentsSection({
     mentions: 'preview',
     sidebar: 'preview',
   })
+
+  // Interactive test states for new generic components
+  const [switchEnabled, setSwitchEnabled] = useState(true)
+  const [demoTab, setDemoTab] = useState('overview')
+  const [demoPage, setDemoPage] = useState(2)
+  const [demoProgress, setDemoProgress] = useState(65)
 
   // Dropdown interactive test state
   const [activeDropdown, setActiveDropdown] = useState(null) // null | 'tl' | 'tr' | 'bl' | 'br'
@@ -548,49 +559,47 @@ export function ComponentsSection({
       </div>
 
       {/* ========================================================
-          5. Action Buttons & Chips
+          5. Standard Buttons (.uwebly-btn)
           ======================================================== */}
       <div className="border border-border bg-card rounded-2xl overflow-hidden">
         <div className="p-4 border-b border-border flex items-center justify-between bg-canvas-sub/30">
           <div>
-            <h3 className="font-bold text-sm text-text-main">Action Buttons & Chips</h3>
-            <span className="text-xs text-text-sub">Variasi tombol primer, sekunder, login, dan destruktif.</span>
+            <h3 className="font-bold text-sm text-text-main">Standard Button System (.uwebly-btn)</h3>
+            <span className="text-xs text-text-sub">Variasi tombol resmi siap pakai organisasi eksternal (flat, zero shadow, zero gradient).</span>
           </div>
           {renderTabSwitcher('buttons')}
         </div>
 
         {activeCodeTabs.buttons === 'preview' ? (
-          <div className="p-6 flex flex-wrap items-center gap-4">
-            <button
-              onClick={() => setIsFollowing(!isFollowing)}
-              className={`sidebar-follow-btn ${isFollowing ? 'following' : ''}`}
-            >
-              {isFollowing ? 'Following' : 'Follow'}
-            </button>
-
-            <button className="ee-login-btn">
-              <span>Login Button</span>
-            </button>
-
-            <button className="notfound-button text-text-main font-medium text-sm">
-              Secondary Action
-            </button>
-
-            <button className="report-btn-submit text-xs" style={{ padding: '8px 16px', borderRadius: '15px' }}>
-              Destructive Action
-            </button>
-
-            <button className="report-btn-cancel text-xs" style={{ padding: '8px 16px', borderRadius: '15px' }}>
-              Cancel
-            </button>
+          <div className="p-6 space-y-4">
+            <div className="uwebly-btn-group">
+              <button className="uwebly-btn uwebly-btn-primary">Primary</button>
+              <button className="uwebly-btn uwebly-btn-accent">Accent CTA</button>
+              <button className="uwebly-btn uwebly-btn-secondary">Secondary</button>
+              <button className="uwebly-btn uwebly-btn-outline">Outline</button>
+              <button className="uwebly-btn uwebly-btn-ghost">Ghost</button>
+              <button className="uwebly-btn uwebly-btn-danger">Danger</button>
+              <button className="uwebly-btn uwebly-btn-primary" disabled>Disabled</button>
+            </div>
+            <div className="uwebly-btn-group">
+              <button className="uwebly-btn uwebly-btn-outline uwebly-btn-sm">Small</button>
+              <button className="uwebly-btn uwebly-btn-outline">Medium</button>
+              <button className="uwebly-btn uwebly-btn-outline uwebly-btn-lg">Large</button>
+              <button
+                onClick={() => setIsFollowing(!isFollowing)}
+                className={`sidebar-follow-btn ${isFollowing ? 'following' : ''}`}
+              >
+                {isFollowing ? 'Following' : 'Follow'}
+              </button>
+            </div>
           </div>
         ) : (
           <div className="p-4 bg-canvas font-mono text-xs overflow-x-auto relative">
             <button
               onClick={() =>
                 copyToClipboard(
-                  `<button class="ee-login-btn">Login Button</button>\n<button class="sidebar-follow-btn">Follow</button>\n<button class="report-btn-submit">Delete</button>`,
-                  'Button Markup'
+                  `<button class="uwebly-btn uwebly-btn-primary">Primary</button>\n<button class="uwebly-btn uwebly-btn-secondary">Secondary</button>\n<button class="uwebly-btn uwebly-btn-outline">Outline</button>\n<button class="uwebly-btn uwebly-btn-ghost">Ghost</button>\n<button class="uwebly-btn uwebly-btn-danger">Delete</button>`,
+                  'Standard Button Markup'
                 )
               }
               className="absolute top-3 right-3 text-xs text-text-sub hover:text-text-main flex items-center gap-1 cursor-pointer"
@@ -599,15 +608,17 @@ export function ComponentsSection({
               <span>Copy</span>
             </button>
             <pre className="text-text-sub">
-              {`<!-- Tombol Login / Primer -->
-<button class="ee-login-btn">Login Button</button>
+              {`<!-- Varian Tombol Resmi -->
+<div class="uwebly-btn-group">
+  <button class="uwebly-btn uwebly-btn-primary">Primary</button>
+  <button class="uwebly-btn uwebly-btn-accent">Accent CTA</button>
+  <button class="uwebly-btn uwebly-btn-secondary">Secondary</button>
+  <button class="uwebly-btn uwebly-btn-outline">Outline</button>
+  <button class="uwebly-btn uwebly-btn-ghost">Ghost</button>
+  <button class="uwebly-btn uwebly-btn-danger">Danger</button>
+</div>
 
-<!-- Tombol Follow / Interaktif -->
-<button class="sidebar-follow-btn">Follow</button>
-<button class="sidebar-follow-btn following">Following</button>
-
-<!-- Tombol Destruktif (Danger) -->
-<button class="report-btn-submit">Delete Post</button>`}
+<!-- Ukuran: .uwebly-btn-sm | .uwebly-btn-lg | .uwebly-btn-icon | .uwebly-btn-block -->`}
             </pre>
           </div>
         )}
@@ -674,7 +685,7 @@ export function ComponentsSection({
           <div className="p-4 bg-canvas font-mono text-xs overflow-x-auto relative">
             <pre className="text-text-sub">
               {`<div class="search-wrapper">
-  <span class="search-icon">🔍</span>
+  <span class="search-icon">...</span>
   <input type="text" placeholder="Cari..." />
 </div>
 
@@ -687,6 +698,398 @@ export function ComponentsSection({
     </div>
   </div>
 </div>`}
+            </pre>
+          </div>
+        )}
+      </div>
+
+      {/* ========================================================
+          8. Form Controls & Switch (.uwebly-input, .uwebly-switch)
+          ======================================================== */}
+      <div className="border border-border bg-card rounded-2xl overflow-hidden">
+        <div className="p-4 border-b border-border flex items-center justify-between bg-canvas-sub/30">
+          <div>
+            <h3 className="font-bold text-sm text-text-main">Form Controls & Switch</h3>
+            <span className="text-xs text-text-sub">Input, textarea, select, checkbox, radio, dan toggle switch standar Bmdu.</span>
+          </div>
+          {renderTabSwitcher('forms')}
+        </div>
+
+        {activeCodeTabs.forms === 'preview' ? (
+          <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="uwebly-field">
+              <label className="uwebly-label">Nama Organisasi</label>
+              <input type="text" className="uwebly-input" placeholder="Contoh: Bmdu Studio" />
+              <span className="uwebly-help">Border fokus otomatis mengikuti --text-color.</span>
+            </div>
+
+            <div className="uwebly-field">
+              <label className="uwebly-label">Kategori</label>
+              <select className="uwebly-select" defaultValue="portal">
+                <option value="portal">Web Portal</option>
+                <option value="dashboard">Dashboard Admin</option>
+                <option value="docs">Dokumentasi</option>
+              </select>
+            </div>
+
+            <div className="uwebly-field">
+              <label className="uwebly-label">Input Error State</label>
+              <input type="email" className="uwebly-input is-invalid" defaultValue="invalid-email" />
+              <span className="uwebly-error-text">Format email tidak valid.</span>
+            </div>
+
+            <div className="space-y-3 pt-1">
+              <label className="uwebly-switch">
+                <input
+                  type="checkbox"
+                  checked={switchEnabled}
+                  onChange={() => setSwitchEnabled(!switchEnabled)}
+                />
+                <span className="uwebly-switch-track">
+                  <span className="uwebly-switch-thumb" />
+                </span>
+                <span className="uwebly-switch-label">
+                  Notifikasi Aktif ({switchEnabled ? 'ON' : 'OFF'})
+                </span>
+              </label>
+
+              <div className="flex flex-wrap gap-4 pt-1">
+                <label className="uwebly-check-row">
+                  <input type="checkbox" className="uwebly-checkbox" defaultChecked />
+                  <span>Setuju Syarat</span>
+                </label>
+                <label className="uwebly-check-row">
+                  <input type="radio" name="uweblyDemoRadio" className="uwebly-radio" defaultChecked />
+                  <span>Opsi A</span>
+                </label>
+                <label className="uwebly-check-row">
+                  <input type="radio" name="uweblyDemoRadio" className="uwebly-radio" />
+                  <span>Opsi B</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="p-4 bg-canvas font-mono text-xs overflow-x-auto relative">
+            <button
+              onClick={() =>
+                copyToClipboard(
+                  `<div class="uwebly-field">\n  <label class="uwebly-label">Email</label>\n  <input type="email" class="uwebly-input" placeholder="nama@organisasi.org" />\n</div>\n\n<label class="uwebly-switch">\n  <input type="checkbox" checked />\n  <span class="uwebly-switch-track"><span class="uwebly-switch-thumb"></span></span>\n  <span class="uwebly-switch-label">Aktifkan Fitur</span>\n</label>`,
+                  'Form Controls HTML'
+                )
+              }
+              className="absolute top-3 right-3 text-xs text-text-sub hover:text-text-main flex items-center gap-1 cursor-pointer"
+            >
+              <CopyIcon className="w-3.5 h-3.5" />
+              <span>Copy</span>
+            </button>
+            <pre className="text-text-sub">
+              {`<div class="uwebly-field">
+  <label class="uwebly-label">Nama Organisasi</label>
+  <input type="text" class="uwebly-input" placeholder="Masukkan nama..." />
+  <span class="uwebly-help">Keterangan singkat field.</span>
+</div>
+
+<label class="uwebly-switch">
+  <input type="checkbox" checked />
+  <span class="uwebly-switch-track"><span class="uwebly-switch-thumb"></span></span>
+  <span class="uwebly-switch-label">Mode Otomatis</span>
+</label>`}
+            </pre>
+          </div>
+        )}
+      </div>
+
+      {/* ========================================================
+          9. Generic Card, Avatar Squircle (40%) & Empty State
+          ======================================================== */}
+      <div className="border border-border bg-card rounded-2xl overflow-hidden">
+        <div className="p-4 border-b border-border flex items-center justify-between bg-canvas-sub/30">
+          <div>
+            <h3 className="font-bold text-sm text-text-main">Card, Squircle Avatar & Empty State</h3>
+            <span className="text-xs text-text-sub">Kontainer kartu generik, utility avatar 40%, dan placeholder data kosong.</span>
+          </div>
+          {renderTabSwitcher('cards')}
+        </div>
+
+        {activeCodeTabs.cards === 'preview' ? (
+          <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="uwebly-card uwebly-card-flat">
+              <div className="uwebly-card-header">
+                <div>
+                  <h4 className="uwebly-card-title">Tim Organisasi</h4>
+                  <span className="uwebly-card-subtitle">Avatar standar 40% squircle</span>
+                </div>
+                <div className="uwebly-avatar-group">
+                  <img src="https://github.com/umarfauzan11.png" alt="U" className="uwebly-avatar uwebly-avatar-sm" />
+                  <img src="https://github.com/velora-assistant.png" alt="V" className="uwebly-avatar uwebly-avatar-sm" />
+                  <span className="uwebly-avatar uwebly-avatar-sm">+4</span>
+                </div>
+              </div>
+              <div className="uwebly-card-body">
+                Konten kartu serbaguna dengan border flat 1px tanpa shadow dan footer aksi rapi.
+              </div>
+              <div className="uwebly-card-footer">
+                <button className="uwebly-btn uwebly-btn-ghost uwebly-btn-sm">Batal</button>
+                <button className="uwebly-btn uwebly-btn-primary uwebly-btn-sm">Simpan</button>
+              </div>
+            </div>
+
+            <div className="uwebly-empty">
+              <h4 className="uwebly-empty-title">Belum Ada Data</h4>
+              <p className="uwebly-empty-desc">Mulai buat entri pertama untuk mengisi daftar ini.</p>
+              <div className="uwebly-empty-actions">
+                <button className="uwebly-btn uwebly-btn-outline uwebly-btn-sm">Tambah Data</button>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="p-4 bg-canvas font-mono text-xs overflow-x-auto relative">
+            <button
+              onClick={() =>
+                copyToClipboard(
+                  `<div class="uwebly-card uwebly-card-flat">\n  <div class="uwebly-card-header">\n    <h4 class="uwebly-card-title">Judul Kartu</h4>\n  </div>\n  <div class="uwebly-card-body">Isi konten...</div>\n  <div class="uwebly-card-footer">\n    <button class="uwebly-btn uwebly-btn-primary uwebly-btn-sm">Aksi</button>\n  </div>\n</div>`,
+                  'Card Markup'
+                )
+              }
+              className="absolute top-3 right-3 text-xs text-text-sub hover:text-text-main flex items-center gap-1 cursor-pointer"
+            >
+              <CopyIcon className="w-3.5 h-3.5" />
+              <span>Copy</span>
+            </button>
+            <pre className="text-text-sub">
+              {`<img src="/avatar.jpg" class="uwebly-avatar uwebly-avatar-md" alt="User" />
+
+<div class="uwebly-card uwebly-card-flat">
+  <div class="uwebly-card-header">
+    <div>
+      <h4 class="uwebly-card-title">Judul</h4>
+      <span class="uwebly-card-subtitle">Subjudul</span>
+    </div>
+  </div>
+  <div class="uwebly-card-body">Konten...</div>
+  <div class="uwebly-card-footer">
+    <button class="uwebly-btn uwebly-btn-primary uwebly-btn-sm">Simpan</button>
+  </div>
+</div>`}
+            </pre>
+          </div>
+        )}
+      </div>
+
+      {/* ========================================================
+          10. Tabs, Breadcrumb & Pagination
+          ======================================================== */}
+      <div className="border border-border bg-card rounded-2xl overflow-hidden">
+        <div className="p-4 border-b border-border flex items-center justify-between bg-canvas-sub/30">
+          <div>
+            <h3 className="font-bold text-sm text-text-main">Tabs, Breadcrumb & Pagination</h3>
+            <span className="text-xs text-text-sub">Navigasi tab otomatis (JS companion), alur halaman, dan paginasi.</span>
+          </div>
+          {renderTabSwitcher('tabsNav')}
+        </div>
+
+        {activeCodeTabs.tabsNav === 'preview' ? (
+          <div className="p-6 space-y-6">
+            <ol className="uwebly-breadcrumb">
+              <li className="uwebly-breadcrumb-item"><a href="#top">Home</a></li>
+              <li className="uwebly-breadcrumb-sep">/</li>
+              <li className="uwebly-breadcrumb-item"><a href="#top">Komponen</a></li>
+              <li className="uwebly-breadcrumb-sep">/</li>
+              <li className="uwebly-breadcrumb-item active">Navigasi</li>
+            </ol>
+
+            <div className="space-y-3">
+              <div className="uwebly-tabs">
+                {['overview', 'security', 'billing'].map((tabKey) => (
+                  <button
+                    key={tabKey}
+                    onClick={() => setDemoTab(tabKey)}
+                    className={`uwebly-tab ${demoTab === tabKey ? 'active' : ''}`}
+                  >
+                    {tabKey === 'overview' ? 'Ringkasan' : tabKey === 'security' ? 'Keamanan' : 'Tagihan'}
+                  </button>
+                ))}
+              </div>
+              <div className="p-4 border border-border rounded-xl bg-canvas text-xs text-text-sub">
+                Tab aktif: <strong className="text-text-main">{demoTab}</strong>
+              </div>
+            </div>
+
+            <div className="uwebly-pagination">
+              <button
+                className="uwebly-page-btn"
+                disabled={demoPage <= 1}
+                onClick={() => setDemoPage((p) => Math.max(1, p - 1))}
+              >
+                Prev
+              </button>
+              {[1, 2, 3].map((num) => (
+                <button
+                  key={num}
+                  onClick={() => setDemoPage(num)}
+                  className={`uwebly-page-btn ${demoPage === num ? 'active' : ''}`}
+                >
+                  {num}
+                </button>
+              ))}
+              <button
+                className="uwebly-page-btn"
+                disabled={demoPage >= 3}
+                onClick={() => setDemoPage((p) => Math.min(3, p + 1))}
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="p-4 bg-canvas font-mono text-xs overflow-x-auto relative">
+            <pre className="text-text-sub">
+              {`<!-- Tabs Interaktif Otomatis via uwebly.min.js -->
+<div class="uwebly-tabs">
+  <button class="uwebly-tab active" data-uwebly-toggle="tab" data-uwebly-target="#tab1">Ringkasan</button>
+  <button class="uwebly-tab" data-uwebly-toggle="tab" data-uwebly-target="#tab2">Pengaturan</button>
+</div>
+<div>
+  <div id="tab1" class="uwebly-tab-panel active">Konten Tab 1</div>
+  <div id="tab2" class="uwebly-tab-panel">Konten Tab 2</div>
+</div>`}
+            </pre>
+          </div>
+        )}
+      </div>
+
+      {/* ========================================================
+          11. Responsive Data Table (.uwebly-table)
+          ======================================================== */}
+      <div className="border border-border bg-card rounded-2xl overflow-hidden">
+        <div className="p-4 border-b border-border flex items-center justify-between bg-canvas-sub/30">
+          <div>
+            <h3 className="font-bold text-sm text-text-main">Responsive Data Table</h3>
+            <span className="text-xs text-text-sub">Tabel data flat border dengan scroll horizontal otomatis.</span>
+          </div>
+          {renderTabSwitcher('table')}
+        </div>
+
+        {activeCodeTabs.table === 'preview' ? (
+          <div className="p-6">
+            <div className="uwebly-table-wrap">
+              <table className="uwebly-table">
+                <thead>
+                  <tr>
+                    <th>Anggota</th>
+                    <th>Peran</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Usahlan</td>
+                    <td>Founder</td>
+                    <td>Aktif</td>
+                  </tr>
+                  <tr>
+                    <td>Velora</td>
+                    <td>AI Assistant</td>
+                    <td>Aktif</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ) : (
+          <div className="p-4 bg-canvas font-mono text-xs overflow-x-auto relative">
+            <pre className="text-text-sub">
+              {`<div class="uwebly-table-wrap">
+  <table class="uwebly-table">
+    <thead>
+      <tr><th>Nama</th><th>Peran</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Usahlan</td><td>Admin</td></tr>
+    </tbody>
+  </table>
+</div>`}
+            </pre>
+          </div>
+        )}
+      </div>
+
+      {/* ========================================================
+          12. Feedback: Alert, Progress, Spinner, Skeleton & Toast
+          ======================================================== */}
+      <div className="border border-border bg-card rounded-2xl overflow-hidden">
+        <div className="p-4 border-b border-border flex items-center justify-between bg-canvas-sub/30">
+          <div>
+            <h3 className="font-bold text-sm text-text-main">Feedback, Skeleton & Toast (@bmdu_studio/shnjs)</h3>
+            <span className="text-xs text-text-sub">Alert callout, progress bar, spinner, skeleton generik, dan integrasi toast resmi Bmdu Studio (@bmdu_studio/shnjs).</span>
+          </div>
+          {renderTabSwitcher('feedback')}
+        </div>
+
+        {activeCodeTabs.feedback === 'preview' ? (
+          <div className="p-6 space-y-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <span className="text-sm text-text-sub">
+                Untuk Package Toast, Bmdu Studio menyediakan integrasi resmi melalui{' '}
+                <a href="https://www.npmjs.com/package/@bmdu_studio/shnjs" target="_blank" rel="noopener noreferrer" className="underline">
+                  @bmdu_studio/shnjs
+                </a>
+              </span>
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-xs text-text-sub">
+                <span>Progress Sinkronisasi ({demoProgress}%)</span>
+                <button
+                  onClick={() => setDemoProgress((p) => (p >= 100 ? 25 : p + 25))}
+                  className="uwebly-btn uwebly-btn-outline uwebly-btn-sm"
+                >
+                  Ubah Progress
+                </button>
+              </div>
+              <div className="uwebly-progress">
+                <div className="uwebly-progress-bar" style={{ width: `${demoProgress}%` }} />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="uwebly-spinner" aria-label="Loading" />
+            </div>
+
+            <div className="flex items-center gap-3 p-4 border border-border rounded-xl bg-canvas">
+              <div className="uwebly-skeleton uwebly-skeleton-avatar" />
+              <div className="flex-1 space-y-2">
+                <div className="uwebly-skeleton uwebly-skeleton-title" />
+                <div className="uwebly-skeleton uwebly-skeleton-text" />
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="p-4 bg-canvas font-mono text-xs overflow-x-auto relative">
+            <pre className="text-text-sub">
+              {`<!-- Alert -->
+<div class="uwebly-alert uwebly-alert-info">
+  <div>
+    <h4 class="uwebly-alert-title">Info</h4>
+    <p class="uwebly-alert-desc">Pesan informasi ringkas.</p>
+  </div>
+</div>
+
+<!-- Progress & Spinner -->
+<div class="uwebly-progress"><div class="uwebly-progress-bar" style="width: 60%"></div></div>
+<span class="uwebly-spinner"></span>
+
+<!-- Skeleton Generik -->
+<div class="uwebly-skeleton uwebly-skeleton-avatar"></div>
+<div class="uwebly-skeleton uwebly-skeleton-text"></div>
+
+<!-- Toast Resmi Bmdu Studio (@bmdu_studio/shnjs) -->
+<script src="https://unpkg.com/@bmdu_studio/shnjs/dist/index.global.js"></script>
+<script>
+  shn.success('Data tersimpan!');
+  // atau lewat Uwebly.toast('Data tersimpan!', { type: 'success' })
+</script>`}
             </pre>
           </div>
         )}

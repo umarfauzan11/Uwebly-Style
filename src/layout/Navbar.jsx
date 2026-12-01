@@ -1,6 +1,25 @@
-import { ExternalLinkIcon, SunIcon, MoonIcon } from '../icons'
+import { SunIcon, MoonIcon, EyeIcon } from '../icons'
 
 export function Navbar({ theme, setTheme }) {
+  const isDark = theme === 'dark' || theme === 'color-blind-dark'
+  const isColorBlind = theme === 'color-blind' || theme === 'color-blind-dark'
+
+  const toggleLightDark = () => {
+    if (isColorBlind) {
+      setTheme(isDark ? 'color-blind' : 'color-blind-dark')
+    } else {
+      setTheme(isDark ? 'light' : 'dark')
+    }
+  }
+
+  const toggleColorBlind = () => {
+    if (isColorBlind) {
+      setTheme(isDark ? 'dark' : 'light')
+    } else {
+      setTheme(isDark ? 'color-blind-dark' : 'color-blind')
+    }
+  }
+
   return (
     <header className="sticky top-0 z-[1000] border-b border-border bg-canvas/95 backdrop-blur-md">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
@@ -33,16 +52,37 @@ export function Navbar({ theme, setTheme }) {
         </div>
 
         <div className="flex items-center gap-2 sm:gap-2.5">
-          <span className="px-2 py-0.5 text-[10px] font-bold bg-border/15 text-color border border-border">
-            v3.0.1
+          <span className="px-2 py-0.5 text-[10px] font-bold rounded-md bg-input text-text-sec border border-border">
+            v3.1.0
           </span>
-          <button
-            onClick={() => setTheme(prev => (prev === 'light' ? 'dark' : 'light'))}
-            className="flex items-center justify-center w-9 h-9 rounded-[40%] border border-border bg-hover-bg text-text-main hover:bg-hover cursor-pointer"
-            title="Toggle Light/Dark Theme"
-          >
-            {theme === 'dark' ? <SunIcon className="w-4 h-4 text-color" /> : <MoonIcon className="w-4 h-4 text-slate-700" />}
-          </button>
+
+          {/* Theme Switcher: Light/Dark + Color-Blind Accessibility */}
+          <div className="flex items-center gap-1 p-1 rounded-xl border border-border bg-input">
+            <button
+              type="button"
+              onClick={toggleColorBlind}
+              aria-pressed={isColorBlind}
+              className={`flex items-center gap-1.5 px-2.5 h-7 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                isColorBlind
+                  ? 'bg-text-main text-canvas'
+                  : 'text-text-sec hover:text-text-main hover:bg-hover'
+              }`}
+              title={isColorBlind ? 'Matikan Mode Color-Blind' : 'Aktifkan Mode Color-Blind'}
+            >
+              <EyeIcon className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Color-Blind</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleLightDark}
+              className="flex items-center justify-center w-7 h-7 rounded-lg text-text-sec hover:text-text-main hover:bg-hover cursor-pointer transition-colors"
+              title={isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap'}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {isDark ? <SunIcon className="w-4 h-4" /> : <MoonIcon className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
       </div>
     </header>

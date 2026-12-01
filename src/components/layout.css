@@ -2,7 +2,10 @@
    MAIN CONTENT & LAYOUT
    ============================================ */
 
-main {
+/* Apply sidebar offset only when .main-nav is present or opted in via .uwebly-main */
+.main-nav ~ main,
+body:has(.main-nav) main,
+.uwebly-main {
   padding: 2rem;
   max-width: 1200px;
   margin: 0 auto;
@@ -11,7 +14,9 @@ main {
 }
 
 @media (max-width: 768px) {
-  main {
+  .main-nav ~ main,
+  body:has(.main-nav) main,
+  .uwebly-main {
     margin-left: 0;
     padding-bottom: 5rem;
     padding: 1rem;

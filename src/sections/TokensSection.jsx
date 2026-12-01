@@ -16,7 +16,8 @@ export function TokensSection({ theme, copyToClipboard }) {
           <h3 className="text-sm font-semibold text-text-sub tracking-wider">{group.category}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             {group.tokens.map(token => {
-              const activeVal = theme === 'dark' ? token.dark : token.light
+              const isDarkTheme = theme === 'dark' || theme === 'color-blind-dark'
+              const activeVal = isDarkTheme ? token.dark : token.light
               return (
                 <div
                   key={token.varName}

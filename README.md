@@ -2,7 +2,7 @@
 
 Official design tokens, stylesheets, and UI architecture for the Uwebly ecosystem by Bmdu Studio.
 
-> 🤖 **Panduan AI Assistant**: Dokumen khusus AI & LLM tersedia di [`llms.txt`](./llms.txt) atau dapat diakses via URL `https://style.uwebly.com/llms.txt`.
+> **Panduan AI Assistant**: Dokumen khusus AI & LLM tersedia di [`llms.txt`](./llms.txt) atau dapat diakses via URL `https://style.uwebly.com/llms.txt`.
 
 ---
 
@@ -18,19 +18,19 @@ Official design tokens, stylesheets, and UI architecture for the Uwebly ecosyste
 Sertakan stylesheet dan script companion langsung di dalam tag `<head>`:
 
 ```html
-<!-- Uwebly Style 3.0 CSS -->
+<!-- Uwebly Style 3.1 CSS -->
 <link
   rel="stylesheet"
   href="https://style.uwebly.com/uwebly3.min.css"
-  integrity="sha384-BbkDiRn9IiYi67jlWkpv3YsEWZ0waKl582XgXCqfsEIrw6zT8i9cC//UIMs0xa8/"
+  integrity="sha384-IfX1vLgkTwg0qWxSNmHM9r+fvNlMelq84+rk9d/KtwSPnLBib9N2EXuelKPEjPj/"
   crossorigin="anonymous"
 />
 
-<!-- Uwebly Companion JS Engine (Zero-dependency interaktif modal, drawer, accordion, theme) -->
+<!-- Uwebly Companion JS Engine (Zero-dependency interaktif modal, drawer, accordion, tab, toast, theme) -->
 <script
   type="module"
   src="https://style.uwebly.com/uwebly.min.js"
-  integrity="sha384-wITgPxV4ePOzfIoUFLy7jYeeyRNOqG2CF9iroLYpo8Gt7CsWEqNTK94ZT6QQ6m0G"
+  integrity="sha384-qvwmS7W80KEEmKoCf3ZvptJCXEeBK/YIa89JsPxri1IZg1Qh9MX9Q3pp6ZaIN6QE"
   crossorigin="anonymous"
 ></script>
 ```
@@ -48,7 +48,7 @@ Sertakan stylesheet dan script companion langsung di dalam tag `<head>`:
 2. **Standard Avatar Squircle (40%)**: Avatar profil wajib menggunakan `border-radius: 40%` (`var(--radius-avatar)`), bukan lingkaran penuh (50%) atau radius sembarang.
 3. **Strict Border Coloring**: Garis batas elemen selalu mengacu pada `var(--border)`, tidak pernah menggunakan `var(--accent)`.
 4. **WCAG Accessibility & Contrast**: Palet warna Light dan Dark dirancang presisi untuk memastikan rasio kontras teks selalu terbaca dengan jelas.
-5. **Ultra-Lightweight & Decoupled**: Bebas dari dependensi font binary eksternal, menghasilkan file CSS yang sangat ramping (~60 kB / ~11 kB gzipped).
+5. **Ultra-Lightweight & Decoupled**: Bebas dari dependensi font binary eksternal, menghasilkan file CSS yang tetap sangat ramping (~76 kB / ~14 kB gzipped).
 
 ---
 
@@ -86,13 +86,17 @@ Sertakan stylesheet dan script companion langsung di dalam tag `<head>`:
 
 ## Komponen Utama
 
+- **Standard Button System**: Variasi tombol generik `.uwebly-btn` (`primary`, `accent`, `secondary`, `outline`, `ghost`, `danger`, ukuran `sm`, `lg`, `icon`, `block`).
+- **Form Controls & Switch**: Input, textarea, select, checkbox, radio, dan toggle switch standar (`.uwebly-input`, `.uwebly-switch`, `.uwebly-checkbox`, `.uwebly-radio`).
+- **Card, Squircle Avatar & Empty State**: Kontainer `.uwebly-card`, `.uwebly-avatar` (40% squircle + `.uwebly-avatar-group`), `.uwebly-divider`, dan `.uwebly-empty`.
+- **Tabs, Breadcrumb & Pagination**: `.uwebly-tabs` / `.uwebly-tabs-underline` (`data-uwebly-toggle="tab"`), `.uwebly-breadcrumb`, dan `.uwebly-pagination`.
+- **Responsive Data Table**: `.uwebly-table-wrap` & `.uwebly-table` flat border.
+- **Feedback, Skeleton & Toast (`@bmdu_studio/shnjs`)**: `.uwebly-alert`, `.uwebly-progress`, `.uwebly-spinner`, `.uwebly-skeleton`, tooltip `[data-uwebly-tooltip]`, serta integrasi package toast resmi Bmdu [`@bmdu_studio/shnjs`](https://www.npmjs.com/package/@bmdu_studio/shnjs) (`Uwebly.toast()` otomatis meneruskan ke `shn()` jika dimuat).
 - **Standard Modal & Dialog**: Dialog popup flat border dengan animasi *scale-in* halus (`.uwebly-modal`, `.uwebly-modal-overlay`). Pemicu otomatis via `data-uwebly-toggle="modal"`.
-- **Mobile BottomSheet Drawer**: Drawer geser bawah mobile-friendly dengan drag handle (`.uwebly-bottomsheet`, `.uwebly-bottomsheet-overlay`) dan animasi *slide-up* & *slide-down*. Pemicu via `data-uwebly-toggle="bottomsheet"`.
+- **Mobile BottomSheet Drawer**: Drawer geser bawah mobile-friendly dengan drag handle (`.uwebly-bottomsheet`, `.uwebly-bottomsheet-overlay`). Pemicu via `data-uwebly-toggle="bottomsheet"`.
 - **Accordion / FAQ**: Collapse ekspansi halus dengan rotasi icon chevron 180° (`.uwebly-accordion`, `.uwebly-accordion-item`). Pemicu via `data-uwebly-toggle="accordion"`.
 - **Multi-Directional Scale Dropdown**: Menu kontekstual yang dapat mekar dari 4 sudut berbeda (`.origin-top-left`, `.origin-top-right`, `.origin-bottom-left`, `.origin-bottom-right`). Pemicu via `data-uwebly-toggle="dropdown"`.
-- **Action Buttons & Chips**: Tombol login (`.ee-login-btn`), follow interaktif (`.sidebar-follow-btn`), sekunder (`.notfound-button`), dan bahaya (`.report-btn-submit`).
-- **Mention Search & Squircle**: Input pencarian pengguna dan tagar dengan preview avatar 40%.
-- **Theme Auto-Toggle**: Tombol dengan `data-uwebly-theme="toggle"` untuk beralih mode terang/gelap secara instan.
+- **Theme Auto-Toggle (Light, Dark & Color-Blind)**: Mendukung `light`, `dark`, `color-blind`, dan `color-blind-dark` lewat `data-uwebly-theme="toggle"` / `data-uwebly-theme="set"`.
 
 ---
 

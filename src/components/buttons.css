@@ -1,0 +1,158 @@
+/* ============================================
+   Bmdu STANDARD BUTTON SYSTEM
+   Flat Border, Zero Shadow, Zero Gradient
+   ============================================ */
+
+.uwebly-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-color);
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 12px);
+  box-shadow: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  transition: background-color var(--transition-fast, 0.15s ease),
+    color var(--transition-fast, 0.15s ease),
+    opacity var(--transition-fast, 0.15s ease),
+    transform 0.1s ease;
+}
+
+.uwebly-btn:hover {
+  background: var(--hover-bg);
+}
+
+.uwebly-btn:active {
+  transform: scale(0.98);
+}
+
+.uwebly-btn:disabled,
+.uwebly-btn.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.uwebly-btn.is-loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Variants */
+.uwebly-btn-primary {
+  background: var(--text-color);
+  color: var(--bg-color);
+  border-color: var(--text-color);
+}
+
+.uwebly-btn-primary:hover {
+  background: var(--text-color);
+  color: var(--bg-color);
+  opacity: 0.88;
+}
+
+.uwebly-btn-accent {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--border);
+}
+
+.uwebly-btn-accent:hover {
+  background: var(--accent);
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+.uwebly-btn-secondary {
+  background: var(--bg-secondary);
+  color: var(--text-color);
+  border-color: var(--border);
+}
+
+.uwebly-btn-secondary:hover {
+  background: var(--hover-bg);
+}
+
+.uwebly-btn-outline {
+  background: transparent;
+  color: var(--text-color);
+  border-color: var(--border);
+}
+
+.uwebly-btn-outline:hover {
+  background: var(--hover-bg);
+}
+
+.uwebly-btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: transparent;
+}
+
+.uwebly-btn-ghost:hover {
+  background: var(--hover-bg);
+  color: var(--text-color);
+}
+
+.uwebly-btn-danger {
+  background: var(--danger);
+  color: #ffffff;
+  border-color: var(--danger);
+}
+
+.uwebly-btn-danger:hover {
+  background: var(--danger-hover);
+  border-color: var(--danger-hover);
+}
+
+/* Sizes */
+.uwebly-btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: var(--radius-sm, 8px);
+}
+
+.uwebly-btn-lg {
+  padding: 12px 22px;
+  font-size: 14px;
+  border-radius: var(--radius-md, 12px);
+}
+
+.uwebly-btn-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: var(--radius-sm, 8px);
+}
+
+.uwebly-btn-icon.uwebly-btn-sm {
+  width: 30px;
+  height: 30px;
+}
+
+.uwebly-btn-icon.uwebly-btn-lg {
+  width: 44px;
+  height: 44px;
+}
+
+.uwebly-btn-block {
+  width: 100%;
+}
+
+/* Button Group */
+.uwebly-btn-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}

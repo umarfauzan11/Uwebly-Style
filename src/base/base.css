@@ -35,14 +35,14 @@ button {
   color: #ffffff;
 }
 
-body,
-html {
+.uwebly-no-scrollbar,
+body:has(.main-nav) {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
-body::-webkit-scrollbar,
-html::-webkit-scrollbar {
+.uwebly-no-scrollbar::-webkit-scrollbar,
+body:has(.main-nav)::-webkit-scrollbar {
   display: none;
 }
 

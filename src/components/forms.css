@@ -1,0 +1,222 @@
+/* ============================================
+   Bmdu STANDARD FORM CONTROLS
+   Inputs, Selects, Textarea, Switch, Checkbox, Radio
+   Flat Border Architecture (Border always --border / --text-color)
+   ============================================ */
+
+.uwebly-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.uwebly-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.uwebly-help {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.uwebly-error-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+/* Text Inputs, Textarea & Select */
+.uwebly-input,
+.uwebly-textarea,
+.uwebly-select {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-color);
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 12px);
+  box-shadow: none;
+  outline: none;
+  transition: border-color var(--transition-fast, 0.15s ease),
+    background-color var(--transition-fast, 0.15s ease);
+}
+
+.uwebly-input::placeholder,
+.uwebly-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.uwebly-input:focus,
+.uwebly-textarea:focus,
+.uwebly-select:focus {
+  border-color: var(--text-color);
+  background: var(--bg-color);
+}
+
+.uwebly-input:disabled,
+.uwebly-textarea:disabled,
+.uwebly-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.uwebly-input.is-invalid,
+.uwebly-textarea.is-invalid,
+.uwebly-select.is-invalid {
+  border-color: var(--danger);
+}
+
+.uwebly-textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Input with Icon Wrapper */
+.uwebly-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.uwebly-input-group-icon {
+  position: absolute;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.uwebly-input-group .uwebly-input {
+  padding-left: 38px;
+}
+
+/* Toggle Switch (Reusable Bmdu Standard) */
+.uwebly-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.uwebly-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.uwebly-switch-track {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full, 9999px);
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast, 0.15s ease),
+    border-color var(--transition-fast, 0.15s ease);
+}
+
+.uwebly-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background: var(--text-secondary);
+  border-radius: var(--radius-full, 9999px);
+  transition: left var(--transition-fast, 0.15s ease),
+    background-color var(--transition-fast, 0.15s ease);
+}
+
+.uwebly-switch input:checked + .uwebly-switch-track {
+  background: var(--text-color);
+  border-color: var(--text-color);
+}
+
+.uwebly-switch input:checked + .uwebly-switch-track .uwebly-switch-thumb {
+  left: 20px;
+  background: var(--bg-color);
+}
+
+.uwebly-switch-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+/* Checkbox & Radio */
+.uwebly-check-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-color);
+  user-select: none;
+}
+
+.uwebly-checkbox,
+.uwebly-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  position: relative;
+  transition: background-color var(--transition-fast, 0.15s ease),
+    border-color var(--transition-fast, 0.15s ease);
+}
+
+.uwebly-checkbox {
+  border-radius: 5px;
+}
+
+.uwebly-radio {
+  border-radius: var(--radius-full, 9999px);
+}
+
+.uwebly-checkbox:checked,
+.uwebly-radio:checked {
+  background: var(--text-color);
+  border-color: var(--text-color);
+}
+
+.uwebly-checkbox:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid var(--bg-color);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.uwebly-radio:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full, 9999px);
+  background: var(--bg-color);
+}

@@ -4,8 +4,8 @@ import { CopyIcon, ExternalLinkIcon } from '../icons'
 export function Hero({ copyToClipboard }) {
   const [installTab, setInstallTab] = useState('html')
 
-  const CSS_SRI = 'sha384-BbkDiRn9IiYi67jlWkpv3YsEWZ0waKl582XgXCqfsEIrw6zT8i9cC//UIMs0xa8/'
-  const JS_SRI = 'sha384-wITgPxV4ePOzfIoUFLy7jYeeyRNOqG2CF9iroLYpo8Gt7CsWEqNTK94ZT6QQ6m0G'
+  const CSS_SRI = 'sha384-IfX1vLgkTwg0qWxSNmHM9r+fvNlMelq84+rk9d/KtwSPnLBib9N2EXuelKPEjPj/'
+  const JS_SRI = 'sha384-qvwmS7W80KEEmKoCf3ZvptJCXEeBK/YIa89JsPxri1IZg1Qh9MX9Q3pp6ZaIN6QE'
 
   const SNIPPETS = {
     html: {

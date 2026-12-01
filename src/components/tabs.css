@@ -1,0 +1,155 @@
+/* ============================================
+   Bmdu NAVIGATION: TABS, BREADCRUMB & PAGINATION
+   ============================================ */
+
+/* Pill Tabs */
+.uwebly-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 12px);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.uwebly-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm, 8px);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast, 0.15s ease),
+    color var(--transition-fast, 0.15s ease);
+}
+
+.uwebly-tab:hover {
+  color: var(--text-color);
+  background: var(--hover-bg);
+}
+
+.uwebly-tab.active {
+  background: var(--text-color);
+  color: var(--bg-color);
+}
+
+/* Underline Tabs Variant */
+.uwebly-tabs-underline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+.uwebly-tabs-underline .uwebly-tab {
+  padding: 10px 4px;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.uwebly-tabs-underline .uwebly-tab.active {
+  background: transparent;
+  color: var(--text-color);
+  border-bottom-color: var(--text-color);
+}
+
+.uwebly-tab-panel {
+  display: none;
+}
+
+.uwebly-tab-panel.active {
+  display: block;
+}
+
+/* Breadcrumb */
+.uwebly-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.uwebly-breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.uwebly-breadcrumb-item a {
+  color: var(--text-secondary);
+  transition: color var(--transition-fast, 0.15s ease);
+}
+
+.uwebly-breadcrumb-item a:hover {
+  color: var(--text-color);
+}
+
+.uwebly-breadcrumb-item.active {
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.uwebly-breadcrumb-sep {
+  color: var(--text-muted);
+  user-select: none;
+}
+
+/* Pagination */
+.uwebly-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.uwebly-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-color);
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 8px);
+  cursor: pointer;
+  transition: background-color var(--transition-fast, 0.15s ease),
+    color var(--transition-fast, 0.15s ease);
+}
+
+.uwebly-page-btn:hover:not(:disabled) {
+  background: var(--hover-bg);
+}
+
+.uwebly-page-btn.active {
+  background: var(--text-color);
+  color: var(--bg-color);
+  border-color: var(--text-color);
+}
+
+.uwebly-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

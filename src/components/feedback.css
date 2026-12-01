@@ -1,0 +1,185 @@
+/* ============================================
+   Bmdu FEEDBACK COMPONENTS
+   Alerts, Toast Stack, Progress, Spinner, Tooltip
+   Zero Box-Shadow, Zero translateY()
+   ============================================ */
+
+/* Alert / Callout Banner */
+.uwebly-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  border-radius: var(--radius-md, 12px);
+  background: var(--bg-secondary);
+  color: var(--text-color);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.uwebly-alert-title {
+  font-weight: 700;
+  font-size: 13px;
+  margin: 0 0 2px 0;
+  color: var(--text-color);
+}
+
+.uwebly-alert-desc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.uwebly-alert-info {
+  border-left-color: var(--text-color);
+}
+
+.uwebly-alert-danger {
+  border-left-color: var(--danger);
+  border-color: var(--danger);
+}
+
+.uwebly-alert-warning {
+  border-left-color: var(--text-secondary);
+}
+
+.uwebly-alert-success {
+  border-left-color: var(--text-color);
+}
+
+/* Progress Bar */
+.uwebly-progress {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full, 9999px);
+  overflow: hidden;
+}
+
+.uwebly-progress-bar {
+  height: 100%;
+  background: var(--text-color);
+  border-radius: var(--radius-full, 9999px);
+  transition: width 0.25s ease;
+}
+
+.uwebly-progress-accent .uwebly-progress-bar {
+  background: var(--accent);
+}
+
+/* Spinner */
+@keyframes uweblySpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.uwebly-spinner {
+  display: inline-block;
+  width: 23px;
+  height: 23px;
+  border: 2px solid var(--text-color);
+  border-radius: var(--radius-sm);
+  animation: uweblySpin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+.uwebly-spinner-sm {
+  width: 14px;
+  height: 14px;
+  border-width: 2px;
+}
+
+.uwebly-spinner-lg {
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+}
+
+/* Stackable Toast Container & Toast Item */
+.uwebly-toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: var(--z-toast, 1200);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+@keyframes uweblyToastIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.uwebly-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 12px);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: none;
+  animation: uweblyToastIn 0.18s ease forwards;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.uwebly-toast.closing {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.uwebly-toast-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* Pure CSS Tooltip (Zero translateY) */
+[data-uwebly-tooltip] {
+  position: relative;
+}
+
+[data-uwebly-tooltip]::after {
+  content: attr(data-uwebly-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.95);
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bg-color);
+  background: var(--text-color);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs, 4px);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: var(--z-dropdown, 1050);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+}
+
+[data-uwebly-tooltip]:hover::after,
+[data-uwebly-tooltip]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) scale(1);
+}
