@@ -61,11 +61,16 @@ export function SquircleSection({ squircleRadius, setSquircleRadius }) {
 
       {/* Interactive Squircle Playground Slider */}
       <div className="border border-border bg-card rounded-2xl p-6 space-y-6">
-        <div>
-          <h3 className="font-bold text-sm text-text-main">Interactive Squircle Tester</h3>
-          <span className="text-xs text-text-sub">
-            Geser slider di bawah ini untuk melihat transisi bentuk dari kotak murni (0%) hingga lingkaran (50%).
-          </span>
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="font-bold text-sm text-text-main">Interactive Squircle Tester</h3>
+            <span className="text-xs text-text-sub">
+              Geser slider di bawah ini untuk melihat transisi bentuk dari kotak murni (0%) hingga lingkaran (50%).
+            </span>
+          </div>
+          <div>
+            <span className="font-bold text-2xl sm:text-4xl text-text">{squircleRadius}%</span>
+          </div>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center gap-8 justify-center py-4">
@@ -84,7 +89,6 @@ export function SquircleSection({ squircleRadius, setSquircleRadius }) {
           <div className="flex-1 max-w-md space-y-4">
             <div className="flex items-center justify-between text-xs">
               <span className="text-text-sub">Radius Value:</span>
-              <span className="font-bold text-base text-text">{squircleRadius}%</span>
             </div>
 
             <input
