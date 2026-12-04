@@ -1,6 +1,6 @@
 # Ketentuan Layanan & Kebijakan Privasi UMessage
 
-*Terakhir Diperbarui: 14 November 2026 • Versi: 1.2.2*
+*Terakhir Diperbarui: 4 Desember 2026 • Versi: 1.3.0*
 
 Selamat datang di **UMessage** (Layanan). UMessage adalah platform komunikasi instan real-time, perpesanan terenkripsi ujung-ke-ujung (*End-to-End Encrypted*), panggilan suara & video langsung berlatensi rendah, serta cerita 24 jam yang dikembangkan sebagai bagian dari **Ekosistem Uwebly & Bmdu Studio**.
 
@@ -88,8 +88,14 @@ Kebijakan ini menjabarkan bagaimana UMessage mengumpulkan, memproses, dan melind
    - Status sematan obrolan disinkronkan secara aman dan real-time di seluruh perangkat (Web dan Aplikasi Seluler UMessage) melalui profil pengguna.
 4. **Share QR Code**:
    - QR Code milik akunmu yang berada di Profile dan Chat(Dropdown): Berfungsi agar Dapat mempermudah dan mempercepat chat dengan akun yang dimaksud tanpa harus mencari satu per satu di pencarian akun.
-5. **Dukungan Karakter & Bahasa**:
-   - UMessage mendukung penyandian karakter internasional (Unicode/UTF-8), memungkinkan percakapan dalam berbagai bahasa dan aksara dunia.
+5. **Stiker (GIPHY, Stiker Kustom Terenkripsi & Favorit Lokal)**:
+   - Pengguna dapat mengirim stiker dari katalog GIPHY maupun membuat stiker kustom dari gambar pribadi (rasio 1:1).
+   - Stiker kustom yang dikirim melalui obrolan langsung dienkripsi ujung-ke-ujung menggunakan algoritma simetris.
+   - Stiker yang disimpan ke **Favorit** (melalui preview modal stiker di chat atau tab Favorit di pemilih stiker) disimpan secara **permanen di penyimpanan lokal perangkat** beserta indeks sinkronisasi terproteksi, sehingga tetap dapat digunakan meskipun berkas relay sementara di server telah kedaluwarsa setelah 30 hari.
+6. **Polling Interaktif (*Polls*)**:
+   - Pengguna dapat membuat jajak pendapat dengan opsi jawaban tunggal maupun pilihan ganda secara real-time di dalam obrolan langsung maupun grup, lengkap dengan daftar transparansi pemilih.
+7. **Dukungan Karakter & Bahasa**:
+   - UMessage mendukung penyandian karakter internasional (Unicode/UTF-8) serta antarmuka multi-bahasa (Bahasa Indonesia & Bahasa Inggris).
 
 ---
 
@@ -144,10 +150,12 @@ Kebijakan ini menjabarkan bagaimana UMessage mengumpulkan, memproses, dan melind
    - Pengguna dapat mengirimkan foto langsung dari kamera perangkat atau galeri media.
    - Gambar yang dikirimkan melalui obrolan diproses dengan optimasi kompresi visual agar pengiriman berlangsung cepat tanpa kehilangan ketajaman detail esensial.
 3. **Dokumen & File Lampiran**:
-   - UMessage mendukung pengiriman berkas dokumen umum (PDF, DOCX, XLSX, TXT, ZIP).
+   - UMessage mendukung pengiriman berkas dokumen umum (PDF, DOCX, XLSX, PPTX, TXT, MD, ZIP, RAR, hingga batas ukuran maksimal **15 MB** per berkas) yang dienkripsi dan diklasifikasikan ke dalam 8 kategori visual tipe dokumen.
    - Pengguna dilarang mengirimkan berkas berekstensi eksekusi mencurigakan (`.exe`, `.bat`, `.vbs`, `.scr`, `.sh`, `.apk` yang dimodifikasi jahat) yang berpotensi membahayakan keamanan perangkat penerima.
-4. **Retensi & Pembersihan Media**:
-   - Media dan berkas yang dikaitkan dengan pesan yang telah dihapus permanen oleh kedua belah pihak akan dijadwalkan untuk pembersihan otomatis dari penyimpanan cloud sistem.
+4. **Retensi Media Relay 30 Hari & Pembersihan Otomatis**:
+   - Berkas media sementara (gambar, audio/voice note, dokumen, dan blob relay stiker kustom) di penyimpanan cloud server UMessage tunduk pada retensi **30 (tiga puluh) hari** dan akan dibersihkan secara otomatis setiap hari setelah melewati batas usia tersebut.
+   - Media dan stiker favorit yang telah berhasil didekripsi sebelumnya tetap dapat dilihat di perangkat pengguna melalui cache lokal terisolasi hingga pengguna membersihkannya sendiri melalui pengaturan penyimpanan.
+   - Media yang dikaitkan dengan pesan yang ditarik (*Delete for Everyone*) akan dijadwalkan untuk penghapusan segera dari server.
 
 ---
 
@@ -155,9 +163,10 @@ Kebijakan ini menjabarkan bagaimana UMessage mengumpulkan, memproses, dan melind
 
 UMessage menyediakan fitur revolusioner berupa mode **Just UMessage** yang dirancang untuk pengguna yang menginginkan privasi maksimal tanpa jejak interaksi sosial di platform Uwebly.
 
-1. **Penyamaran Profil Publik (*Avatar Masking*)**:
+1. **Penyamaran & Pemisahan Foto Profil (*Strict Profile Isolation*)**:
+   - Foto profil untuk portal sosial **Uwebly** dan foto profil untuk **UMessage** dipisahkan secara ketat tanpa *fallback* silang antar-layanan (jika kosong, masing-masing langsung memakai avatar bawaan standar demi menjaga privasi).
    - Jika mode "Just UMessage" diaktifkan, foto profil asli pengguna secara otomatis disembunyikan dan diganti dengan avatar standar di seluruh halaman publik Uwebly (Feed Posd, Kolom Komentar, Halaman Jelajah/Explore, dan Hasil Pencarian).
-   - Foto profil asli hanya dapat dilihat oleh rekan obrolan di dalam antarmuka UMessage.
+   - Foto profil UMessage hanya dapat dilihat oleh rekan obrolan di dalam antarmuka UMessage.
 2. **Pemisahan Bio & Deskripsi Obrolan**:
    - Deskripsi profil di UMessage bersifat independen dan tidak akan ditampilkan pada bio profil publik di halaman akun Uwebly utama (`/account`).
 3. **Pembatasan Aktivitas Sosial**:
@@ -170,15 +179,21 @@ UMessage menyediakan fitur revolusioner berupa mode **Just UMessage** yang diran
 
 ## 8. Pengelolaan Grup & Kebijakan Obrolan Komunitas
 
-1. **Hak & Peran Administrator Grup**:
+1. **Batas Kapasitas & Syarat Publikasi Grup**:
+   - Setiap ruang obrolan grup di UMessage memiliki batas maksimal **256 (dua ratus lima puluh enam) anggota** demi menjaga latensi pengiriman, integritas notifikasi real-time, dan stabilitas performa lintas perangkat.
+   - Grup yang ingin dipublikasikan ke halaman Discovery / Feed Uwebly wajib memiliki minimal **3 (tiga) anggota** dan deskripsi minimal **10 (sepuluh) karakter**.
+2. **Hak & Peran Administrator Grup**:
    - Pembuat grup secara otomatis memegang hak istimewa sebagai Pemilik (*Owner*) dan Administrator Utama grup.
    - Admin berwenang mengubah nama grup, ikon/avatar grup, deskripsi informasi grup, menambah atau menghapus anggota, serta menunjuk administrator pendamping.
-   - Admin berhak mengatur hak akses pengiriman pesan (*announcement-only mode*).
-2. **Kerahasiaan Obrolan Grup**:
+   - Admin berhak mengatur hak akses pengiriman pesan (*announcement-only mode*) serta mengatur apakah hanya admin atau semua anggota yang boleh menambah anggota baru.
+3. **Penyebutan Anggota Grup (*Mentions* `@usertag` & `@semua`)**:
+   - Di dalam obrolan grup, pengguna dapat menyebut anggota tertentu dengan mengetik `@usertag` (melalui menu autocomplete) atau menyebut seluruh anggota sekaligus menggunakan `@semua` / `@everyone`.
+   - Penerima yang disebut di dalam pesan grup akan menerima penanda notifikasi khusus (*Menyebut Anda*) sesuai preferensi notifikasi masing-masing.
+4. **Kerahasiaan Obrolan Grup**:
    - Pesan grup didistribusikan ke seluruh anggota yang terdaftar secara sah di dalam grup tersebut.
    - Anggota grup dilarang menyebarluaskan tangkapan layar (*screenshot*) atau isi percakapan grup pribadi ke ruang publik tanpa persetujuan anggota terkait.
    - Catatan : Jika mode Group diubah menuju Public, memungkinkan Group muncul di Feed Uwebly/Posd/Scrolls, pastikan periksa deskripsi Group jika ingin Group bersifat Private.
-3. **Keluarnya Anggota & Pembubaran Grup**:
+5. **Keluarnya Anggota & Pembubaran Grup**:
    - Setiap anggota berhak keluar dari grup percakapan kapan saja.
    - Jika admin utama keluar tanpa menunjuk pengganti, sistem secara otomatis akan melimpahkan hak admin kepada anggota tertua berikutnya atau membubarkan grup jika tidak ada anggota tersisa.
 

@@ -170,7 +170,7 @@ export function ComponentsSection({
                   </button>
                   <div className="uwebly-dropdown-divider"></div>
                   <button className="uwebly-dropdown-item" onClick={() => setActiveDropdown(null)}>
-                    <span>Versi v3.0</span>
+                    <span>Versi v3.1.0</span>
                   </button>
                 </div>
               </div>

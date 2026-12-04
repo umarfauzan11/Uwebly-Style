@@ -31,7 +31,7 @@ export function Hero({ copyToClipboard }) {
     bundle: {
       label: 'Full Suite',
       desc: 'Paket lengkap CSS & JS engine siap pakai untuk HTML/PHP/Laravel.',
-      code: `<!-- Uwebly Style 3.0 CSS -->\n<link rel="stylesheet" href="https://style.uwebly.com/uwebly3.min.css" integrity="${CSS_SRI}" crossorigin="anonymous" />\n\n<!-- Uwebly Companion JS Engine -->\n<script type="module" src="https://style.uwebly.com/uwebly.min.js" integrity="${JS_SRI}" crossorigin="anonymous"></script>`
+      code: `<!-- Uwebly Style 3.1.0 CSS -->\n<link rel="stylesheet" href="https://style.uwebly.com/uwebly3.min.css" integrity="${CSS_SRI}" crossorigin="anonymous" />\n\n<!-- Uwebly Companion JS Engine -->\n<script type="module" src="https://style.uwebly.com/uwebly.min.js" integrity="${JS_SRI}" crossorigin="anonymous"></script>`
     },
     ai: {
       label: 'AI Docs',
