@@ -1,6 +1,6 @@
 # Ketentuan Layanan & Kebijakan Privasi UMessage
 
-*Terakhir Diperbarui: 4 Desember 2026 • Versi: 1.3.0*
+*Terakhir Diperbarui: 11 Desember 2026 • Versi: 1.4.0*
 
 Selamat datang di **UMessage** (Layanan). UMessage adalah platform komunikasi instan real-time, perpesanan terenkripsi ujung-ke-ujung (*End-to-End Encrypted*), panggilan suara & video langsung berlatensi rendah, serta cerita 24 jam yang dikembangkan sebagai bagian dari **Ekosistem Uwebly & Bmdu Studio**.
 
@@ -30,6 +30,7 @@ Dokumen ini memuat **Ketentuan Layanan (Terms of Service)** dan **Kebijakan Priv
    - Pengguna bertanggung jawab penuh atas perlindungan kata sandi akun, token autentikasi sesi, serta perangkat keras yang digunakan untuk mengakses UMessage.
    - Segala tindakan atau transmisi data yang berlangsung di bawah sesi akun Anda yang sah dianggap secara hukum dilakukan oleh Anda.
 4. **Sinkronisasi Multi-Perangkat**: Satu akun UMessage dapat dioperasikan secara bersamaan di peramban web desktop, tablet, serta perangkat seluler (Android & iOS). Setiap perangkat baru akan memverifikasi pasangan kunci kriptografi secara otomatis melalui Brankas Kunci Terenkripsi.
+5. **Validasi Pendaftaran Akun Uwebly**: Masuk ke aplikasi seluler maupun web UMessage (termasuk menggunakan Google Auth) hanya diizinkan bagi akun yang telah terdaftar dan menyelesaikan orientasi (*onboarding*) di ekosistem Uwebly (`uwebly.com`). Akun Google baru yang belum terdaftar akan ditolak otomatis saat proses login dan diarahkan untuk mendaftar terlebih dahulu di Uwebly.
 
 ---
 
@@ -61,9 +62,9 @@ Kebijakan ini menjabarkan bagaimana UMessage mengumpulkan, memproses, dan melind
    - Nama Tampilan (*Display Name*), usertag unik (`@username`), alamat email atau pengidentifikasi Google Auth, foto profil, serta deskripsi/status profil khusus UMessage.
 2. **Kunci Kriptografi Publik**:
    - Kunci publik Anda disimpan di direktori kontak server agar pengguna lain dapat mengenkripsi pesan yang ditujukan kepada Anda.
-3. **Metadata Teknis & Kehadiran (*Presence Data*)**:
-   - Indikator status koneksi (*online/offline*), penanda waktu terakhir aktif (*last seen*), penanda aktivitas mengetik (*typing indicator*), dan stempel waktu pengiriman pesan (*timestamp*).
-   - Pengidentifikasi teknis perangkat (tipe OS, versi peramban/aplikasi) yang dikumpulkan secara anonim untuk diagnosis stabilitas dan penyesuaian tampilan antarmuka.
+3. **Metadata Teknis, Kehadiran & Telemetri Keaktifan Anonim (*DAU/MAU*)**:
+   - Indikator status koneksi langsung (*online/offline* yang bersifat epemeral dan terhapus saat koneksi terputus), penanda waktu terakhir aktif (*last seen*), aktivitas mengetik (*typing indicator*), serta stempel waktu pengiriman, penyampaian (`deliveredTo`), dan keterbacaan (`readBy`) pesan termasuk di dalam obrolan grup.
+   - Pengidentifikasi teknis platform (`web`, `android`, `ios`) dan penghitungan keaktifan harian/bulanan (*DAU / WAU / MAU*) yang dihitung melalui token hash searah (`HMAC-SHA256`) dengan *salt/pepper* rotasi bulanan **tanpa menyimpan alamat IP mentah, riwayat percakapan, kontak, ataupun menyentuh kunci enkripsi E2EE**.
 4. **Metadata Log Panggilan Suara**:
    - Catatan riwayat panggilan yang mencakup ID penelepon, penerima, durasi percakapan, status panggilan (diterima, ditolak, tak terjawab), dan stempel waktu. Isi pembicaraan suara **tidak pernah direkam atau disimpan**.
 
@@ -81,20 +82,25 @@ Kebijakan ini menjabarkan bagaimana UMessage mengumpulkan, memproses, dan melind
 1. **Pesan Langsung (Direct Messages)**:
    - Pengguna dapat bertukar pesan teks, emoji, reaksi pesan, dan kutipan balasan (*reply quote*) tanpa batasan kuota pesan harian.
    - Fitur penghapusan pesan mendukung opsi **Hapus untuk Saya (*Delete for Me*)** serta **Tarik Pesan untuk Semua Orang (*Unsend/Delete for Everyone*)** dalam jangka waktu yang ditentukan oleh protokol aplikasi.
-2. **Indikator Pengiriman & Keterbacaan**:
-   - Status pesan ditandai dengan ikon centang: centang tunggal menandakan pesan telah diterima server, dan centang ganda hijau menandakan pesan telah berhasil didekripsi dan dibuka oleh perangkat penerima.
-3. **Sematkan Obrolan (Pinned Chats)**:
-   - Pengguna dapat menyematkan (*pin*) hingga maksimal **5 (lima) obrolan** prioritas agar selalu berada pada posisi teratas daftar percakapan.
-   - Status sematan obrolan disinkronkan secara aman dan real-time di seluruh perangkat (Web dan Aplikasi Seluler UMessage) melalui profil pengguna.
-4. **Share QR Code**:
+2. **Indikator Pengiriman, Penyampaian & Keterbacaan**:
+   - Status pesan ditandai dengan ikon centang: centang tunggal menandakan pesan telah diterima server, centang ganda abu-abu menandakan pesan telah diterima perangkat penerima (`deliveredTo`), dan centang ganda berwarna menandakan pesan telah dibuka dan dibaca (`readBy`).
+   - Pada **obrolan grup**, tanda penyampaian dan baca berlaku wajib demi sinkronisasi konsisten seluruh anggota, serta pengirim dapat meninjau rincian waktu penyampaian dan pembaca melalui fitur **Info Pesan**.
+3. **Sematkan Obrolan & Sematan Pesan (*Pinned Chats & Pinned Messages*)**:
+   - Pengguna dapat menyematkan (*pin*) hingga maksimal **5 (lima) obrolan** prioritas pada daftar obrolan, serta menyematkan hingga **3 (tiga) pesan** di dalam ruang obrolan dengan pilihan durasi **24 jam, 7 hari, atau 30 hari** (khusus obrolan grup, hanya **admin grup** yang berhak menyematkan atau melepas sematan pesan).
+   - Untuk percakapan 1-on-1 terenkripsi ujung-ke-ujung (*E2EE*), pratinjau pesan tersemat tidak disimpan sebagai teks terbuka di server maupun merusak kerahasiaan enkripsi.
+4. **Balas Secara Pribadi (*Reply Privately*) & Login QR Epemeral**:
+   - Anggota grup dapat membalas pesan di ruang grup secara langsung ke obrolan pribadi (*DM*) bersama pengirim terkait sambil menyertakan konteks grup asal secara terenkripsi.
+   - Pada login QR desktop (`umessage.uwebly.com`), pengguna dapat memilih opsi **Keluar otomatis saat tab ditutup** agar kredensial hanya disimpan sementara pada sesi tab (*session storage*) dan otomatis berakhir setelah tab ditutup.
+5. **Share QR Code**:
    - QR Code milik akunmu yang berada di Profile dan Chat(Dropdown): Berfungsi agar Dapat mempermudah dan mempercepat chat dengan akun yang dimaksud tanpa harus mencari satu per satu di pencarian akun.
-5. **Stiker (GIPHY, Stiker Kustom Terenkripsi & Favorit Lokal)**:
-   - Pengguna dapat mengirim stiker dari katalog GIPHY maupun membuat stiker kustom dari gambar pribadi (rasio 1:1).
+6. **Stiker (GIPHY, Informasi Stiker, Stiker Kustom Terenkripsi & Favorit Lokal)**:
+   - Pengguna dapat mengirim stiker dari katalog GIPHY maupun membuat stiker kustom dari gambar pribadi (rasio 1:1) lengkap dengan opsi memberi **Nama / Informasi Stiker** (jika tidak diisi, ditampilkan sebagai *Tidak diketahui* / *Unknown* sesuai bahasa aplikasi).
+   - Informasi nama dan sumber stiker dibagikan kepada penerima saat stiker dikirimkan di obrolan.
    - Stiker kustom yang dikirim melalui obrolan langsung dienkripsi ujung-ke-ujung menggunakan algoritma simetris.
    - Stiker yang disimpan ke **Favorit** (melalui preview modal stiker di chat atau tab Favorit di pemilih stiker) disimpan secara **permanen di penyimpanan lokal perangkat** beserta indeks sinkronisasi terproteksi, sehingga tetap dapat digunakan meskipun berkas relay sementara di server telah kedaluwarsa setelah 30 hari.
-6. **Polling Interaktif (*Polls*)**:
+7. **Polling Interaktif (*Polls*)**:
    - Pengguna dapat membuat jajak pendapat dengan opsi jawaban tunggal maupun pilihan ganda secara real-time di dalam obrolan langsung maupun grup, lengkap dengan daftar transparansi pemilih.
-7. **Dukungan Karakter & Bahasa**:
+8. **Dukungan Karakter & Bahasa**:
    - UMessage mendukung penyandian karakter internasional (Unicode/UTF-8) serta antarmuka multi-bahasa (Bahasa Indonesia & Bahasa Inggris).
 
 ---
@@ -111,7 +117,7 @@ Kebijakan ini menjabarkan bagaimana UMessage mengumpulkan, memproses, dan melind
 3. **Fitur Panggilan Video, Grid Adaptif & Picture-in-Picture (PiP)**:
    - Pengguna dapat melakukan panggilan video berkualitas tinggi dengan kendali fleksibel kamera depan/belakang, toggle bisukan audio (*mute*), dan toggle nonaktifkan kamera.
    - Panggilan video grup mendukung tata letak grid adaptif yang menyesuaikan otomatis dengan jumlah peserta aktif, fitur *double-tap* untuk mengunci/mem-pin fokus layar ke peserta tertentu (tersedia ketika terdapat 4 atau lebih peserta yang terhubung), serta fokus pembicara aktif.
-   - Pada aplikasi mobile, jendela pratinjau kamera lokal (*Picture-in-Picture*) dapat digeser secara bebas ke sudut layar (*draggable snap*) dan kontrol panggilan dapat disembunyikan (*collapsible dock*) untuk tampilan layar penuh yang leluasa.
+   - Pada aplikasi mobile, panggilan suara maupun video (1-on-1 dan grup) mendukung mode pratinjau mengambang *Picture-in-Picture* (PiP) yang dapat digeser bebas ke sudut layar maupun diperkecil saat pengguna menekan tombol Kembali agar panggilan tetap berlangsung tanpa terputus, serta dukungan izin notifikasi layar penuh / tampilan layar kunci perangkat untuk menampilkan panggilan masuk tepat waktu.
 4. **Sinyal Panggilan (*Signaling*)**:
    - Server Firebase Realtime Database kami hanya bertindak sebagai mediator sinyal (*signaling exchange*) untuk menukar metadata status panggilan, koordinasi partisipan ruang, *SDP Offer*, *SDP Answer*, dan *ICE Candidates*.
    - Segera setelah koneksi audio/video terjalin, aliran media tidak lagi melalui basis data server kami.
