@@ -1,6 +1,6 @@
 # Ketentuan Layanan & Kebijakan Privasi UMessage
 
-*Terakhir Diperbarui: 11 Desember 2026 • Versi: 1.4.0*
+*Terakhir Diperbarui: 20 Desember 2026
 
 Selamat datang di **UMessage** (Layanan). UMessage adalah platform komunikasi instan real-time, perpesanan terenkripsi ujung-ke-ujung (*End-to-End Encrypted*), panggilan suara & video langsung berlatensi rendah, serta cerita 24 jam yang dikembangkan sebagai bagian dari **Ekosistem Uwebly & Bmdu Studio**.
 
@@ -91,6 +91,7 @@ Kebijakan ini menjabarkan bagaimana UMessage mengumpulkan, memproses, dan melind
 4. **Balas Secara Pribadi (*Reply Privately*) & Login QR Epemeral**:
    - Anggota grup dapat membalas pesan di ruang grup secara langsung ke obrolan pribadi (*DM*) bersama pengirim terkait sambil menyertakan konteks grup asal secara terenkripsi.
    - Pada login QR desktop (`umessage.uwebly.com`), pengguna dapat memilih opsi **Keluar otomatis saat tab ditutup** agar kredensial hanya disimpan sementara pada sesi tab (*session storage*) dan otomatis berakhir setelah tab ditutup.
+   - Pengguna aplikasi Android juga dapat menambahkan **Widget Layar Beranda** berukuran **4x2** maupun **Widget Avatar Cepat 2x2** untuk memantau pesan belum dibaca dan membuka percakapan terkait secara langsung, lengkap dengan kontrol penghematan baterai berupa pengaturan **Animasi Aplikasi** di menu Pengaturan.
 5. **Share QR Code**:
    - QR Code milik akunmu yang berada di Profile dan Chat(Dropdown): Berfungsi agar Dapat mempermudah dan mempercepat chat dengan akun yang dimaksud tanpa harus mencari satu per satu di pencarian akun.
 6. **Stiker (GIPHY, Informasi Stiker, Stiker Kustom Terenkripsi & Favorit Lokal)**:
@@ -152,14 +153,14 @@ Kebijakan ini menjabarkan bagaimana UMessage mengumpulkan, memproses, dan melind
 1. **Pesan Suara (Voice Notes)**:
    - File rekaman audio pesan suara dikompresi menggunakan codec Opus/WebM untuk menghemat penggunaan kuota internet pengguna dengan kualitas kejernihan suara tinggi.
    - Berkas audio diunggah ke Firebase Cloud Storage dengan pengidentifikasi acak (*UUID tokenized access*) dan hanya dapat diakses melalui URL bertoken aman yang dibagikan di ruang obrolan terkait.
-2. **Pertukaran Foto, Gambar & Kamera Langsung**:
-   - Pengguna dapat mengirimkan foto langsung dari kamera perangkat atau galeri media.
+2. **Pertukaran Foto, Gambar, Video & Kamera Langsung**:
+   - Pengguna dapat mengirimkan foto langsung dari kamera perangkat atau galeri media, serta mengirimkan video obrolan melalui rekaman kamera langsung (durasi maksimal **60 detik**, kualitas terkompresi **480p**) maupun unggahan video dari galeri dengan batas ukuran maksimal **25 MB** per video (disimpan dengan optimasi adaptif **480p** agar pengiriman tetap cepat dan hemat kuota).
    - Gambar yang dikirimkan melalui obrolan diproses dengan optimasi kompresi visual agar pengiriman berlangsung cepat tanpa kehilangan ketajaman detail esensial.
 3. **Dokumen & File Lampiran**:
-   - UMessage mendukung pengiriman berkas dokumen umum (PDF, DOCX, XLSX, PPTX, TXT, MD, ZIP, RAR, hingga batas ukuran maksimal **15 MB** per berkas) yang dienkripsi dan diklasifikasikan ke dalam 8 kategori visual tipe dokumen.
+   - UMessage mendukung pengiriman berkas dokumen umum (PDF, DOCX, XLSX, PPTX, TXT, MD, ZIP, RAR, hingga batas ukuran maksimal **15 MB** per berkas) yang dienkripsi dan diklasifikasikan ke dalam 8 kategori visual tipe dokumen, dengan mekanisme pengunduhan langsung ke perangkat pengguna saat dibuka.
    - Pengguna dilarang mengirimkan berkas berekstensi eksekusi mencurigakan (`.exe`, `.bat`, `.vbs`, `.scr`, `.sh`, `.apk` yang dimodifikasi jahat) yang berpotensi membahayakan keamanan perangkat penerima.
 4. **Retensi Media Relay 30 Hari & Pembersihan Otomatis**:
-   - Berkas media sementara (gambar, audio/voice note, dokumen, dan blob relay stiker kustom) di penyimpanan cloud server UMessage tunduk pada retensi **30 (tiga puluh) hari** dan akan dibersihkan secara otomatis setiap hari setelah melewati batas usia tersebut.
+   - Berkas media sementara (gambar, video obrolan 480p, audio/voice note, dokumen, dan blob relay stiker kustom) di penyimpanan cloud server UMessage tunduk pada retensi **30 (tiga puluh) hari** dan akan dibersihkan secara otomatis setiap hari setelah melewati batas usia tersebut.
    - Media dan stiker favorit yang telah berhasil didekripsi sebelumnya tetap dapat dilihat di perangkat pengguna melalui cache lokal terisolasi hingga pengguna membersihkannya sendiri melalui pengaturan penyimpanan.
    - Media yang dikaitkan dengan pesan yang ditarik (*Delete for Everyone*) akan dijadwalkan untuk penghapusan segera dari server.
 
