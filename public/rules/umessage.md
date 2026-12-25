@@ -1,6 +1,6 @@
 # Ketentuan Layanan & Kebijakan Privasi UMessage
 
-*Terakhir Diperbarui: 20 Desember 2026
+*Terakhir Diperbarui: 25 Desember 2026
 
 Selamat datang di **UMessage** (Layanan). UMessage adalah platform komunikasi instan real-time, perpesanan terenkripsi ujung-ke-ujung (*End-to-End Encrypted*), panggilan suara & video langsung berlatensi rendah, serta cerita 24 jam yang dikembangkan sebagai bagian dari **Ekosistem Uwebly & Bmdu Studio**.
 
@@ -91,7 +91,8 @@ Kebijakan ini menjabarkan bagaimana UMessage mengumpulkan, memproses, dan melind
 4. **Balas Secara Pribadi (*Reply Privately*) & Login QR Epemeral**:
    - Anggota grup dapat membalas pesan di ruang grup secara langsung ke obrolan pribadi (*DM*) bersama pengirim terkait sambil menyertakan konteks grup asal secara terenkripsi.
    - Pada login QR desktop (`umessage.uwebly.com`), pengguna dapat memilih opsi **Keluar otomatis saat tab ditutup** agar kredensial hanya disimpan sementara pada sesi tab (*session storage*) dan otomatis berakhir setelah tab ditutup.
-   - Pengguna aplikasi Android juga dapat menambahkan **Widget Layar Beranda** berukuran **4x2** maupun **Widget Avatar Cepat 2x2** untuk memantau pesan belum dibaca dan membuka percakapan terkait secara langsung, lengkap dengan kontrol penghematan baterai berupa pengaturan **Animasi Aplikasi** di menu Pengaturan.
+   - Pengguna aplikasi Android juga dapat menambahkan **Widget Layar Beranda** berukuran **4x2** (lengkap dengan ikon tipe media dan indikator status baca), **Widget Avatar Cepat 2x2**, serta **Widget Velora 2x2** untuk memantau pesan terbaru dan membuka percakapan terkait secara langsung. Data pratinjau widget disinkronkan secara lokal melalui *MMKV storage* terisolasi di perangkat pengguna, dan aplikasi menyediakan pengaturan **Animasi Aplikasi** serta navigasi ke kutipan balasan (*reply jump highlight*) untuk kenyamanan penggunaan dan penghematan daya.
+   - Untuk meningkatkan efisiensi jaringan dan privasi akses basis data, daftar percakapan disinkronkan melalui indeks pribadi terisolasi (`userConversations/$uid`) tanpa mengunduh seluruh pohon percakapan pengguna lain.
 5. **Share QR Code**:
    - QR Code milik akunmu yang berada di Profile dan Chat(Dropdown): Berfungsi agar Dapat mempermudah dan mempercepat chat dengan akun yang dimaksud tanpa harus mencari satu per satu di pencarian akun.
 6. **Stiker (GIPHY, Informasi Stiker, Stiker Kustom Terenkripsi & Favorit Lokal)**:
@@ -112,11 +113,12 @@ Kebijakan ini menjabarkan bagaimana UMessage mengumpulkan, memproses, dan melind
    - Panggilan langsung 1-on-1 UMessage beroperasi menggunakan standar protokol WebRTC (*Web Real-Time Communication*) yang dialirkan langsung secara *peer-to-peer* antar-perangkat menggunakan enkripsi transport DTLS (*Datagram Transport Layer Security*) dan SRTP (*Secure Real-time Transport Protocol*).
    - Untuk panggilan multi-partisipan (Panggilan Grup & Eskalasi Panggilan), transmisi media menggunakan arsitektur Selective Forwarding Unit (SFU) terenkripsi guna mengoptimalkan konsumsi bandwidth dan performa perangkat tanpa mengurangi privasi pengguna.
 2. **Panggilan Grup & Fitur Invite Multi-Partisipan (Group Calls & Call Escalation)**:
-   - Pengguna dapat memulai panggilan suara atau video bersama seluruh anggota di dalam obrolan grup dengan indikator status kehadiran langsung (*In-Chat Ongoing Call Banner*).
+   - Pengguna dapat memulai panggilan suara atau video bersama seluruh anggota di dalam obrolan grup dengan indikator panggilan aktif terpadu langsung di header grup (*In-Header Ongoing Group Call Badge*) beserta tombol Gabung / Buka cepat.
+   - Pada panggilan 1-on-1 yang baru selesai, daftar obrolan dapat menampilkan pintasan panggilan ulang cepat (*Call Again*) berdasarkan metadata panggilan terakhir (`lastCallType`, `lastCallAt`, `lastCallId`); pintasan tersebut akan hilang otomatis segera setelah salah satu pihak mengirim pesan baru atau apabila pengguna menutup pintasan secara manual.
    - Pengguna yang sedang berada dalam panggilan 1-on-1 dapat mengundang kontak lain ke dalam panggilan secara spontan (*Invite to Call*).
    - Sesi panggilan grup bersifat desentralisasi ruang (*room-oriented*): jika pemrakarsa atau host keluar dari panggilan, panggilan bagi peserta aktif lainnya tetap berjalan tanpa terputus selama minimal dua peserta masih terhubung.
-3. **Fitur Panggilan Video, Grid Adaptif & Picture-in-Picture (PiP)**:
-   - Pengguna dapat melakukan panggilan video berkualitas tinggi dengan kendali fleksibel kamera depan/belakang, toggle bisukan audio (*mute*), dan toggle nonaktifkan kamera.
+3. **Fitur Panggilan Video, Routing Audio Bluetooth & Picture-in-Picture (PiP)**:
+   - Pengguna dapat melakukan panggilan suara maupun video dengan kendali output audio (Earpiece, Speaker, dan Perangkat Bluetooth apabila izin `BLUETOOTH_CONNECT` disetujui pada Android), kamera depan/belakang, toggle bisukan audio (*mute*), dan toggle nonaktifkan kamera melalui panel kontrol cepat di layar panggilan.
    - Panggilan video grup mendukung tata letak grid adaptif yang menyesuaikan otomatis dengan jumlah peserta aktif, fitur *double-tap* untuk mengunci/mem-pin fokus layar ke peserta tertentu (tersedia ketika terdapat 4 atau lebih peserta yang terhubung), serta fokus pembicara aktif.
    - Pada aplikasi mobile, panggilan suara maupun video (1-on-1 dan grup) mendukung mode pratinjau mengambang *Picture-in-Picture* (PiP) yang dapat digeser bebas ke sudut layar maupun diperkecil saat pengguna menekan tombol Kembali agar panggilan tetap berlangsung tanpa terputus, serta dukungan izin notifikasi layar penuh / tampilan layar kunci perangkat untuk menampilkan panggilan masuk tepat waktu.
 4. **Sinyal Panggilan (*Signaling*)**:
@@ -216,9 +218,10 @@ UMessage terintegrasi dengan **Velora**, asisten cerdas yang siap membantu produ
 2. **Penggunaan Data Obrolan AI**:
    - Perintah dan percakapan dengan Velora AI diproses menggunakan protokol kecerdasan buatan terenkripsi untuk menghasilkan respons yang relevan, akurat, dan sopan.
    - Data obrolan Velora tidak digunakan untuk melatih model publik tanpa anonimisasi ketat.
-3. **Kepribadian & Penyesuaian Pengguna**:
+3. **Kepribadian, Sumber Web & Penyesuaian Pengguna**:
    - Pada integrasi Velora Embed, asisten AI mengadaptasi gaya kepribadian dan pengetahuan bisnis sesuai dengan profil mitra terdaftar.
-   - Velora mengenal siapa yang sedang dia aja obrol, dari Username, dan waktu yang terjadi pada waktu itu juga, Velora tidak tahu email mu, dia hanya tahu Usernamemu saja.
+   - Velora mengenal siapa yang sedang dia ajak obrol, dari Username dan waktu yang terjadi pada saat itu juga; Velora tidak menerima data email Anda dan hanya memproses Username/usertag yang ditampilkan.
+   - Ketika Velora melakukan pencarian web faktual terkini, daftar judul dan tautan sumber eksternal (`sources`) dilampirkan secara opsional di bawah gelembung jawaban di riwayat `aiChats` pribadi Anda dan dilindungi konfirmasi pembukaan tautan eksternal sebelum meninggalkan aplikasi.
 4. **Batasan Keakuratan AI**:
    - Velora dirancang untuk membantu pengguna atau sekedar menjadi teman bicara, namun respons yang dihasilkan merupakan komputasi generatif probabilistik. Pengguna disarankan untuk memverifikasi kembali saran medis, hukum, keuangan, atau data kritikal yang diberikan oleh asisten AI.
 
