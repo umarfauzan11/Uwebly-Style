@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
-/* Tailwind v4 Theme Bindings to Design Tokens */
+/* Tailwind v4 Theme Bindings for Showcase Portal Only */
 @theme {
   --color-canvas: var(--bg-color);
   --color-canvas-sub: var(--bg-secondary);
+  --color-bg-blur: var(--bg-color-blur);
   --color-card: var(--card-bg);
   --color-input: var(--input-bg);
   --color-hover: var(--hover-bg);
@@ -17,13 +18,9 @@
   --radius-avatar: var(--radius-avatar);
 }
 
-/* Design Tokens */
+/* Pure Bmdu Design System Layers */
 @import "./tokens/tokens.css";
-
-/* Base & Reset in Base Layer */
 @import "./base/base.css" layer(base);
-
-/* Components & Layout in Components Layer */
 @import "./components/layout.css" layer(components);
 @import "./components/navigation.css" layer(components);
 @import "./components/sidebar.css" layer(components);
@@ -35,6 +32,7 @@
 @import "./components/avatar-animations.css" layer(components);
 @import "./components/modal.css" layer(components);
 @import "./components/bottomsheet.css" layer(components);
+@import "./components/adaptive.css" layer(components);
 @import "./components/accordion.css" layer(components);
 @import "./components/dropdown.css" layer(components);
 @import "./components/buttons.css" layer(components);

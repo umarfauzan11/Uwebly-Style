@@ -42,33 +42,38 @@
   flex-direction: column;
   overflow: hidden;
   box-shadow: none;
-  transform: translateY(100%);
+  opacity: 0;
+  transform: scale(0.96);
 }
 
 .uwebly-bottomsheet-overlay.active .uwebly-bottomsheet {
-  animation: uweblyBottomSheetSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: uweblyBottomSheetSlideUp 0.26s var(--ease-spring, cubic-bezier(0.32, 0.72, 0, 1)) forwards;
 }
 
 .uwebly-bottomsheet-overlay.closing .uwebly-bottomsheet {
-  animation: uweblyBottomSheetSlideDown 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
+  animation: uweblyBottomSheetSlideDown 0.2s ease forwards;
 }
 
-/* Animations */
+/* Animations (Zero translateY per Bmdu 2026 Standard) */
 @keyframes uweblyBottomSheetSlideUp {
   from {
-    transform: translateY(100%);
+    opacity: 0;
+    transform: scale(0.96);
   }
   to {
-    transform: translateY(0);
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
 @keyframes uweblyBottomSheetSlideDown {
   from {
-    transform: translateY(0);
+    opacity: 1;
+    transform: scale(1);
   }
   to {
-    transform: translateY(100%);
+    opacity: 0;
+    transform: scale(0.96);
   }
 }
 

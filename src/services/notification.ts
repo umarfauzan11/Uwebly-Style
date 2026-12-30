@@ -43,7 +43,7 @@ export function showNotification(
         ${message}
       </span>
       <button class="uweb-notification-close" style="
-        background: none; border: none; font-size: 18px;
+        background: none; border: none; font-size: 20px;
         cursor: pointer; color: #999; padding: 0 4px;
         line-height: 1; transition: color 0.2s;
       ">×</button>

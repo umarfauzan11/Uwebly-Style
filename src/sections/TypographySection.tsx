@@ -1,5 +1,24 @@
+import type { Dispatch, SetStateAction } from 'react'
+import type { CopyToClipboardFn } from '../App'
 import { CopyIcon } from '../icons'
 import { TYPE_SCALES } from '../data/tokensData'
+
+interface TypographySectionProps {
+  typeText: string
+  setTypeText: Dispatch<SetStateAction<string>>
+  typeSize: number
+  setTypeSize: Dispatch<SetStateAction<number>>
+  typeWeight: number
+  setTypeWeight: Dispatch<SetStateAction<number>>
+  copyToClipboard: CopyToClipboardFn
+}
+
+const WEIGHT_OPTIONS = [
+  { label: '400', val: 400 },
+  { label: '500', val: 500 },
+  { label: '600', val: 600 },
+  { label: '700', val: 700 },
+] as const
 
 export function TypographySection({
   typeText,
@@ -9,20 +28,19 @@ export function TypographySection({
   typeWeight,
   setTypeWeight,
   copyToClipboard,
-}) {
+}: TypographySectionProps) {
   return (
     <div className="space-y-8">
       <div>
         <h2 className="text-xl font-bold text-text-main mb-1">Typography Scale & Type Tester</h2>
-        <p className="text-xs text-text-sub">
-          Uji render tipografi Inter font secara interaktif seperti Fonts, lengkap dengan kontrol size dan font-weight.
+        <p className="text-xs text-text-sec">
+          Uji render tipografi Inter font secara interaktif, lengkap dengan kontrol size dan font-weight.
         </p>
       </div>
 
       {/* Interactive Control Deck */}
       <div className="border border-border bg-card rounded-2xl p-5 space-y-5">
         <div className="flex flex-col md:flex-row items-stretch md:items-center gap-4">
-          {/* Input Text Field */}
           <div className="flex-1 relative">
             <input
               type="text"
@@ -33,10 +51,10 @@ export function TypographySection({
             />
           </div>
 
-          {/* Size Slider */}
           <div className="flex items-center gap-3 shrink-0">
-            <span className="text-xs text-text-sub font-medium">Size:</span>
+            <label htmlFor="type-size-slider" className="text-xs text-text-sec font-medium">Size:</label>
             <input
+              id="type-size-slider"
               type="range"
               min="14"
               max="64"
@@ -47,19 +65,14 @@ export function TypographySection({
             <span className="font-mono text-xs font-bold text-text-main w-10 text-right">{typeSize}px</span>
           </div>
 
-          {/* Weight Selector */}
           <div className="flex items-center gap-1.5 shrink-0 bg-input p-1 rounded-xl border border-border">
-            {[
-              { label: '400', val: 400 },
-              { label: '500', val: 500 },
-              { label: '600', val: 600 },
-              { label: '700', val: 700 }
-            ].map(w => (
+            {WEIGHT_OPTIONS.map(w => (
               <button
+                type="button"
                 key={w.val}
                 onClick={() => setTypeWeight(w.val)}
                 className={`px-2.5 py-1 text-xs font-mono font-semibold rounded-lg cursor-pointer ${
-                  typeWeight === w.val ? 'bg-text-main text-canvas' : 'text-text-sub hover:text-text-main'
+                  typeWeight === w.val ? 'bg-text-main text-canvas' : 'text-text-sec hover:text-text-main'
                 }`}
               >
                 {w.label}
@@ -83,27 +96,27 @@ export function TypographySection({
           </p>
         </div>
 
-        {/* Font Token Quick Details */}
         <div className="flex items-center justify-between flex-wrap gap-2 text-xs pt-2">
           <button
+            type="button"
             onClick={() => copyToClipboard('font-family: var(--font-sans);', 'Font family CSS')}
-            className="inline-flex items-center gap-1.5 text-xs text-text-main hover:underline cursor-pointer font-medium"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border hover:bg-hover text-xs text-text-main cursor-pointer font-medium"
           >
             <CopyIcon className="w-3.5 h-3.5" />
-            <span className="md:hidden">Copy CSS Snippet</span>
+            <span>Copy CSS Snippet</span>
           </button>
         </div>
       </div>
 
       {/* Typography Hierarchy Specimen */}
       <section className="space-y-4 pt-6 border-t border-border">
-        <h3 className="text-sm font-semibold text-text-sub tracking-wider">Hierarchy & Scales</h3>
+        <h3 className="text-sm font-semibold text-text-sec tracking-wider">Hierarchy & Scales</h3>
         <div className="border border-border bg-card rounded-xl divide-y divide-border">
           {TYPE_SCALES.map(item => (
             <div key={item.level} className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div className="w-48 shrink-0">
                 <div className="font-bold text-xs text-text-main">{item.level}</div>
-                <div className="font-mono text-[11px] text-text-sub">{item.size} • {item.weight}</div>
+                <div className="font-mono text-[11px] text-text-sec">{item.size} • {item.weight}</div>
               </div>
               <div className="flex-1 min-w-0">
                 <p
@@ -116,7 +129,7 @@ export function TypographySection({
                       ? 600
                       : item.weight.startsWith('500')
                       ? 500
-                      : 400
+                      : 400,
                   }}
                 >
                   {item.text}

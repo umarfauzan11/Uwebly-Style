@@ -31,20 +31,20 @@ When generating HTML, JSX, or CSS for any application within the Bmdu Ecosystem,
 
 ### Production CDN Tags
 ```html
-<!-- Uwebly Style 3.1 CSS -->
+<!-- Uwebly Style 3.2 CSS -->
 <link
   rel="stylesheet"
   href="https://style.uwebly.com/uwebly3.min.css"
-  integrity="sha384-IfX1vLgkTwg0qWxSNmHM9r+fvNlMelq84+rk9d/KtwSPnLBib9N2EXuelKPEjPj/"
+  integrity="sha384-YAePYcKwrhIoQEFBE1uiS0rn/kq4aglcGzn5xqxVpndo8BK1B+ugdRCTypZPhuN1"
   crossorigin="anonymous"
 />
 
 <!-- Uwebly Companion JS Engine (Zero-dependency vanilla interactive helper) -->
 <script
-  type="module"
   src="https://style.uwebly.com/uwebly.min.js"
-  integrity="sha384-qvwmS7W80KEEmKoCf3ZvptJCXEeBK/YIa89JsPxri1IZg1Qh9MX9Q3pp6ZaIN6QE"
+  integrity="sha384-SfEJZCx25aAzQXA36CORSYIAZnhO7RHe0/eXBmK0VXlc+Xy4BtsPyk33Vd4yJOB7"
   crossorigin="anonymous"
+  defer
 ></script>
 ```
 
@@ -61,7 +61,7 @@ When generating HTML, JSX, or CSS for any application within the Bmdu Ecosystem,
 |---|---|---|---|
 | `--bg-color` | `#ffffff` | `#121212` | Main page canvas background |
 | `--bg-secondary` | `#f4f4f5` | `#1e1e1e` | Secondary canvas, input bg, section bg |
-| `--card-bg` | `#ffffff` | `#121212` | Background of cards, modals, dropdowns |
+| `--card-bg` | `#ececec` | `#2e2e2e` | Background of cards, modals, dropdowns |
 | `--input-bg` | `#f4f4f5` | `#1e1e1e` | Background of form inputs |
 | `--hover-bg` | `#f0f0f0` | `#2a2a2a` | Hover state for buttons and list items |
 | `--text-color` | `#111111` | `#ffffff` | Primary headings and body text |
@@ -332,9 +332,37 @@ Uwebly.hideBottomSheet('#mySheet');
 // Tabs
 Uwebly.showTab(document.querySelector('[data-uwebly-target="#t2"]'));
 
+// Confirm Dialog
+const confirmed = await Uwebly.confirm({
+  title: 'Confirm Action',
+  message: 'Proceed with this operation?',
+  confirmText: 'Continue',
+  cancelText: 'Cancel',
+  danger: false,
+});
+
 // Toast Notification (Recommended: @bmdu_studio/shnjs)
 // npm install @bmdu_studio/shnjs  OR  https://unpkg.com/@bmdu_studio/shnjs/dist/index.global.js
 // Uwebly.toast() automatically delegates to window.shn() when @bmdu_studio/shnjs is loaded
 shn.success('Changes saved successfully!');
 Uwebly.toast('Changes saved successfully!', { duration: 3000, type: 'info' });
 ```
+
+### 11. Adaptive Primitives (v3.2)
+- `.uwebly-adaptive-modal-overlay` / `.uwebly-adaptive-modal`: centered dialog on desktop (`> 768px`), mobile bottomsheet on smaller screens (`<= 768px`).
+- `.uwebly-adaptive-screen-overlay` / `.uwebly-adaptive-screen`: modal on desktop, slide-from-right fullscreen on mobile.
+- `.uwebly-loading-screen`: full-viewport loading screen with `.uwebly-spinner`.
+- `.uwebly-vertical-slider*`: vertical audio/volume control surface.
+- `.uwebly-badge`, `.uwebly-badge-draft`, `.uwebly-badge-mention`, `.uwebly-badge-pin`: inline status indicators.
+
+---
+
+### 12. Dual-Domain Architecture & Legal Rules CDN (Uwebly-Style)
+This single repository publishes two canonical domains:
+- **`https://style.uwebly.com/`**: Design System showcase, pure CSS (`uwebly3.min.css`, 50.26 KB), minified companion JS (`uwebly.min.js`, 15.63 KB), TypeScript declarations (`uwebly.d.ts`), and AI docs (`llms.txt`).
+- **`https://bmdu-rules.uwebly.com/`**: Single Source of Truth legal documentation CDN (served from `/rules/*`) covering:
+  - `https://bmdu-rules.uwebly.com/uwebly.md`
+  - `https://bmdu-rules.uwebly.com/umessage.md`
+  - `https://bmdu-rules.uwebly.com/velora.md` (`velora-terms.md`, `velora-privacy.md`, `velora-help.md`)
+  - `https://bmdu-rules.uwebly.com/barticle-terms.md`, `https://bmdu-rules.uwebly.com/barticle-privacy.md`
+  - `https://bmdu-rules.uwebly.com/bmdu-terms.md`, `https://bmdu-rules.uwebly.com/bmdu-privacy.md`

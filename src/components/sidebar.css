@@ -195,7 +195,6 @@
 
 .sidebar-hashtag-item:hover {
   background-color: var(--hover-bg);
-  transform: translateX(2px);
 }
 
 .hashtag-rank {

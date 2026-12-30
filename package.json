@@ -1,13 +1,32 @@
 {
   "name": "uwebly-style",
   "private": true,
-  "version": "3.1.0",
+  "version": "3.2.0",
   "type": "module",
+  "main": "./dist/uwebly3.min.js",
+  "style": "./dist/uwebly3.min.css",
+  "types": "./dist/uwebly.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/uwebly.d.ts",
+      "import": "./dist/uwebly3.min.js",
+      "style": "./dist/uwebly3.min.css",
+      "default": "./dist/uwebly3.min.css"
+    },
+    "./css": "./dist/uwebly3.min.css",
+    "./tokens.css": "./src/tokens/tokens.css",
+    "./base.css": "./src/base/base.css",
+    "./uwebly.css": "./src/uwebly.css",
+    "./js": "./dist/uwebly3.min.js",
+    "./types": "./dist/uwebly.d.ts"
+  },
   "scripts": {
     "dev": "vite",
     "sync:rules": "node scripts/sync-rules.mjs",
+    "validate:rules": "node scripts/sync-rules.mjs",
     "prebuild": "node scripts/sync-rules.mjs",
     "build": "vite build",
+    "postbuild": "node scripts/verify-dist.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

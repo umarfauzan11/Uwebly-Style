@@ -1,6 +1,6 @@
 # Ketentuan Layanan & Kebijakan Privasi UMessage
 
-*Terakhir Diperbarui: 25 Desember 2026
+*Terakhir Diperbarui: 30 Desember 2026 • Versi: 1.4.10 (Mobile) / 2.7.42 (Web)*
 
 Selamat datang di **UMessage** (Layanan). UMessage adalah platform komunikasi instan real-time, perpesanan terenkripsi ujung-ke-ujung (*End-to-End Encrypted*), panggilan suara & video langsung berlatensi rendah, serta cerita 24 jam yang dikembangkan sebagai bagian dari **Ekosistem Uwebly & Bmdu Studio**.
 
@@ -100,10 +100,14 @@ Kebijakan ini menjabarkan bagaimana UMessage mengumpulkan, memproses, dan melind
    - Pengguna dapat mengirim stiker dari katalog GIPHY maupun membuat stiker kustom dari gambar pribadi (rasio 1:1) lengkap dengan opsi memberi **Nama / Informasi Stiker** (jika tidak diisi, ditampilkan sebagai *Tidak diketahui* / *Unknown* sesuai bahasa aplikasi).
    - Informasi nama dan sumber stiker dibagikan kepada penerima saat stiker dikirimkan di obrolan.
    - Stiker kustom yang dikirim melalui obrolan langsung dienkripsi ujung-ke-ujung menggunakan algoritma simetris.
-   - Stiker yang disimpan ke **Favorit** (melalui preview modal stiker di chat atau tab Favorit di pemilih stiker) disimpan secara **permanen di penyimpanan lokal perangkat** beserta indeks sinkronisasi terproteksi, sehingga tetap dapat digunakan meskipun berkas relay sementara di server telah kedaluwarsa setelah 30 hari.
-7. **Polling Interaktif (*Polls*)**:
-   - Pengguna dapat membuat jajak pendapat dengan opsi jawaban tunggal maupun pilihan ganda secara real-time di dalam obrolan langsung maupun grup, lengkap dengan daftar transparansi pemilih.
-8. **Dukungan Karakter & Bahasa**:
+   - Stiker yang disimpan ke **Favorit** (melalui preview modal stiker di chat atau tab Favorit di pemilih stiker, mendukung tambah maupun hapus dari favorit) disimpan secara **permanen di penyimpanan lokal perangkat** beserta indeks sinkronisasi terproteksi, sehingga tetap dapat digunakan meskipun berkas relay sementara di server telah kedaluwarsa setelah 30 hari.
+7. **Polling Interaktif Berbatas Waktu (*Polls*)**:
+   - Pengguna dapat membuat jajak pendapat dengan opsi jawaban tunggal maupun pilihan ganda secara real-time di dalam obrolan langsung maupun grup, dilengkapi pilihan batas waktu penutupan (**12 Jam**, **24 Jam / 1 Hari**, **3 Hari**, **7 Hari**, atau **Tidak Pernah**) serta daftar transparansi pemilih. Setelah melewati batas waktu, voting dikunci di antarmuka dan ditolak oleh aturan server Firebase RTDB.
+8. **Draf Pesan Lokal, Ringkasan Teks Panjang & Keamanan Tautan Eksternal**:
+   - **Draf Obrolan**: Teks yang sedang diketik namun belum dikirim di chat 1-on-1, grup, maupun Velora AI disimpan secara lokal di perangkat (MMKV/localStorage) untuk menampilkan pratinjau `Draft:` pada daftar percakapan dan otomatis dibersihkan ketika pesan terkirim atau saat keluar akun (*logout*).
+   - **Ringkasan Teks (*Baca selengkapnya*)**: Pesan teks yang sangat panjang diringkas secara aman di bubble chat dengan tombol satu arah *Baca selengkapnya* dan otomatis kembali ringkas saat ruang obrolan ditutup.
+   - **Pratinjau Tautan Eksternal**: Sebelum membuka URL eksternal dari obrolan, pengguna disajikan domain tujuan dan tautan lengkap serta pembatasan ketat hanya untuk protokol `http://`/`https://` dan deep-link resmi UMessage.
+9. **Dukungan Karakter & Bahasa**:
    - UMessage mendukung penyandian karakter internasional (Unicode/UTF-8) serta antarmuka multi-bahasa (Bahasa Indonesia & Bahasa Inggris).
 
 ---
@@ -116,6 +120,7 @@ Kebijakan ini menjabarkan bagaimana UMessage mengumpulkan, memproses, dan melind
 2. **Panggilan Grup & Fitur Invite Multi-Partisipan (Group Calls & Call Escalation)**:
    - Pengguna dapat memulai panggilan suara atau video bersama seluruh anggota di dalam obrolan grup dengan indikator panggilan aktif terpadu langsung di header grup (*In-Header Ongoing Group Call Badge*) beserta tombol Gabung / Buka cepat.
    - Pada panggilan 1-on-1 yang baru selesai, daftar obrolan dapat menampilkan pintasan panggilan ulang cepat (*Call Again*) berdasarkan metadata panggilan terakhir (`lastCallType`, `lastCallAt`, `lastCallId`); pintasan tersebut akan hilang otomatis segera setelah salah satu pihak mengirim pesan baru atau apabila pengguna menutup pintasan secara manual.
+   - Pada tab Panggilan (*Call Tab*), pencarian kontak memprioritaskan pengguna yang sudah memiliki riwayat obrolan aktif agar percakapan yang telah berjalan tetap mudah dihubungi meski pengaturan visibilitas pencarian publik dimatikan.
    - Pengguna yang sedang berada dalam panggilan 1-on-1 dapat mengundang kontak lain ke dalam panggilan secara spontan (*Invite to Call*).
    - Sesi panggilan grup bersifat desentralisasi ruang (*room-oriented*): jika pemrakarsa atau host keluar dari panggilan, panggilan bagi peserta aktif lainnya tetap berjalan tanpa terputus selama minimal dua peserta masih terhubung.
 3. **Fitur Panggilan Video, Routing Audio Bluetooth & Picture-in-Picture (PiP)**:
@@ -197,8 +202,8 @@ UMessage menyediakan fitur revolusioner berupa mode **Just UMessage** yang diran
    - Admin berwenang mengubah nama grup, ikon/avatar grup, deskripsi informasi grup, menambah atau menghapus anggota, serta menunjuk administrator pendamping.
    - Admin berhak mengatur hak akses pengiriman pesan (*announcement-only mode*) serta mengatur apakah hanya admin atau semua anggota yang boleh menambah anggota baru.
 3. **Penyebutan Anggota Grup (*Mentions* `@usertag` & `@semua`)**:
-   - Di dalam obrolan grup, pengguna dapat menyebut anggota tertentu dengan mengetik `@usertag` (melalui menu autocomplete) atau menyebut seluruh anggota sekaligus menggunakan `@semua` / `@everyone`.
-   - Penerima yang disebut di dalam pesan grup akan menerima penanda notifikasi khusus (*Menyebut Anda*) sesuai preferensi notifikasi masing-masing.
+   - Di dalam obrolan grup, pengguna dapat menyebut anggota tertentu dengan mengetik `@usertag` (melalui menu autocomplete) atau menyebut seluruh anggota sekaligus menggunakan `@semua` / `@everyone` / `@all`.
+   - Penerima yang disebut di dalam pesan grup menerima notifikasi khusus (*Menyebut Anda*) serta penanda lencana `@` di daftar obrolan (Web dan Mobile) yang otomatis dibersihkan saat obrolan grup dibuka atau ditandai telah dibaca.
 4. **Kerahasiaan Obrolan Grup**:
    - Pesan grup didistribusikan ke seluruh anggota yang terdaftar secara sah di dalam grup tersebut.
    - Anggota grup dilarang menyebarluaskan tangkapan layar (*screenshot*) atau isi percakapan grup pribadi ke ruang publik tanpa persetujuan anggota terkait.
@@ -252,9 +257,10 @@ Demi menjaga keamanan seluruh pengguna di dalam ekosistem UMessage, setiap pengg
 1. **Hak Pemblokiran Mandiri**:
    - Setiap pengguna memiliki hak mutlak untuk memblokir kontak manapun secara sepihak melalui tombol *Blokir Kontak* di halaman profil obrolan.
    - Kontak yang diblokir tidak akan dapat:
-     - Mengirim pesan teks, berkas, atau pesan suara kepada Anda.
-     - Melakukan panggilan suara WebRTC kepada Anda.
+     - Mengirim pesan teks, stiker, reaksi, voting polling, berkas, atau pesan suara kepada Anda.
+     - Melakukan panggilan suara maupun video WebRTC kepada Anda.
      - Melihat foto profil terbaru, status online, maupun waktu terakhir aktif (*last seen*) Anda.
+   - Untuk sanksi akun (penangguhan sementara maupun permanen), verifikasi status dan pengaktifan kembali akun setelah masa penangguhan berakhir mengandalkan validasi stempel waktu server Firebase RTDB dan tidak mengizinkan perubahan status mandiri dari perangkat pengguna.
 2. **Mekanisme Pelaporan (*Reporting System*)**:
    - Pengguna dapat melaporkan akun yang terindikasi melakukan pelecehan, spam, atau penipuan melalui menu pelaporan terintegrasi.
    - Tim Keamanan dan Keselamatan Komunitas akan meninjau laporan secara profesional dan rahasia.

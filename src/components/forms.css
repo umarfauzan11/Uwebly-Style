@@ -131,8 +131,8 @@
 .uwebly-switch-thumb {
   position: absolute;
   top: 2px;
-  left: 2px;
-  width: 18px;
+  left: 4px;
+  width: 22px;
   height: 18px;
   background: var(--text-secondary);
   border-radius: var(--radius-full, 9999px);
@@ -141,13 +141,18 @@
 }
 
 .uwebly-switch input:checked + .uwebly-switch-track {
-  background: var(--text-color);
-  border-color: var(--text-color);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .uwebly-switch input:checked + .uwebly-switch-track .uwebly-switch-thumb {
-  left: 20px;
+  left: 17px;
   background: var(--bg-color);
+}
+
+.uwebly-switch input:focus-visible + .uwebly-switch-track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .uwebly-switch-label {
@@ -196,6 +201,12 @@
 .uwebly-radio:checked {
   background: var(--text-color);
   border-color: var(--text-color);
+}
+
+.uwebly-checkbox:focus-visible,
+.uwebly-radio:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .uwebly-checkbox:checked::after {

@@ -15,10 +15,6 @@
     animation: fadeIn 0.25s ease;
   }
 
-  .hidden {
-    display: none !important;
-  }
-
   .md\:hidden {
     display: block;
   }
@@ -56,10 +52,7 @@
 .notfound-code {
   font-size: 120px;
   font-weight: 900;
-  background: var(--text-color);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--text-color);
   margin: 0 0 16px 0;
   line-height: 1;
 }
@@ -76,7 +69,6 @@
   color: var(--text-secondary);
   margin: 0 0 32px 0;
   line-height: 1.5;
-  opacity: 0.5;
 }
 
 .notfound-actions {
@@ -119,8 +111,8 @@
 }
 
 .cta-title {
-  font-size: 1.3rem !important;
-  color: white !important;
+  font-size: 1.3rem;
+  color: #ffffff;
   margin-bottom: 9px;
   font-weight: 700;
   text-align: left;

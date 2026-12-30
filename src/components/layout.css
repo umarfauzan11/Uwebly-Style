@@ -18,8 +18,8 @@ body:has(.main-nav) main,
   body:has(.main-nav) main,
   .uwebly-main {
     margin-left: 0;
-    padding-bottom: 5rem;
     padding: 1rem;
+    padding-bottom: 5rem;
   }
 }
 

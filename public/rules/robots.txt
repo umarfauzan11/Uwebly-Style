@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Single Source of Truth Legal & Policy Markdown CDN for Bmdu Studio
+Sitemap: https://bmdu-rules.uwebly.com/sitemap.xml

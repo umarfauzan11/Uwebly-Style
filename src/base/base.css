@@ -25,6 +25,11 @@ button {
   font-family: inherit;
 }
 
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-outline, 2px solid var(--text-color));
+  outline-offset: 2px;
+}
+
 .explore-content {
   padding: 1rem;
   width: 100%;

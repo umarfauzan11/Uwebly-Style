@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# AI Crawler Guides & Design System Documentation
+# LLMs: https://style.uwebly.com/llms.txt
+# Legal & Rules Subdomain: https://bmdu-rules.uwebly.com/
+
+Sitemap: https://style.uwebly.com/sitemap.xml

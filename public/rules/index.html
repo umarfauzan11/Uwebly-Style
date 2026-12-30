@@ -3,235 +3,525 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bmdu Studio Legal & Rules CDN</title>
+    <title>Bmdu Studio Legal &amp; Rules CDN — Syarat, Privasi &amp; Panduan Resmi</title>
     <meta
       name="description"
-      content="Centralized Terms of Service, Privacy Policies, and Community Guidelines for the Bmdu & Uwebly Ecosystem."
+      content="Pusat dokumen legal resmi Bmdu Studio dan Uwebly: Terms of Service, Kebijakan Privasi UU PDP, aturan E2EE UMessage, regulasi Velora AI, dan Barticle."
     />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="robots" content="index, follow, max-snippet:-1" />
+    <meta name="author" content="Bmdu Studio" />
+    <link rel="canonical" href="https://bmdu-rules.uwebly.com/" />
+    <link rel="alternate" type="text/plain" title="Bmdu LLMs Guide" href="https://style.uwebly.com/llms.txt" />
+    <link rel="icon" type="image/svg+xml" href="https://style.uwebly.com/favicon.svg" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Open Graph & Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bmdu Studio Legal CDN" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content="https://bmdu-rules.uwebly.com/" />
+    <meta property="og:title" content="Bmdu Studio Legal &amp; Rules CDN" />
+    <meta
+      property="og:description"
+      content="Single Source of Truth dokumen syarat layanan dan kebijakan privasi ekosistem Bmdu Studio (Uwebly, UMessage, Velora AI, Barticle)."
+    />
+    <meta property="og:image" content="https://style.uwebly.com/apple-touch-icon.png" />
+    <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Bmdu Studio",
+            "url": "https://uwebly.com",
+            "founder": {
+              "@type": "Person",
+              "name": "UFauzan"
+            },
+            "sameAs": [
+              "https://bmdu-rules.uwebly.com/",
+              "https://style.uwebly.com/",
+              "https://umessage.uwebly.com",
+              "https://velora.uwebly.com"
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "name": "Bmdu Studio Legal & Rules CDN",
+            "url": "https://bmdu-rules.uwebly.com/",
+            "inLanguage": "id",
+            "description": "Single Source of Truth resmi untuk dokumen Terms of Service, Kebijakan Privasi (UU PDP), dan panduan layanan ekosistem Bmdu Studio.",
+            "hasPart": [
+              { "@type": "DigitalDocument", "name": "Syarat & Ketentuan Uwebly", "url": "https://bmdu-rules.uwebly.com/uwebly.md", "encodingFormat": "text/markdown" },
+              { "@type": "DigitalDocument", "name": "Ketentuan & Privasi UMessage", "url": "https://bmdu-rules.uwebly.com/umessage.md", "encodingFormat": "text/markdown" },
+              { "@type": "DigitalDocument", "name": "Terms & Privacy Velora AI", "url": "https://bmdu-rules.uwebly.com/velora.md", "encodingFormat": "text/markdown" },
+              { "@type": "DigitalDocument", "name": "Terms & Privacy Barticle", "url": "https://bmdu-rules.uwebly.com/barticle-terms.md", "encodingFormat": "text/markdown" },
+              { "@type": "DigitalDocument", "name": "Ketentuan Ekosistem Bmdu", "url": "https://bmdu-rules.uwebly.com/bmdu-terms.md", "encodingFormat": "text/markdown" },
+              { "@type": "DigitalDocument", "name": "Privasi Ekosistem Bmdu", "url": "https://bmdu-rules.uwebly.com/bmdu-privacy.md", "encodingFormat": "text/markdown" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg-color: #ffffff;
+        --bg-secondary: #f4f4f5;
+        --card-bg: #ececec;
+        --text-color: #111111;
+        --text-secondary: #52525b;
+        --border: #e0e0e0;
+        --hover-bg: #e4e4e7;
+        --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg-color: #121212;
+          --bg-secondary: #1e1e1e;
+          --card-bg: #2e2e2e;
+          --text-color: #ffffff;
+          --text-secondary: #a1a1aa;
+          --border: #333333;
+          --hover-bg: #3a3a3a;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.55;
+      }
+
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+
+      header {
+        margin-bottom: 32px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+
+      .brand-logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 40%;
+        border: 1px solid var(--border);
+        object-fit: cover;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        margin: 0;
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+
+      .section-title {
+        margin: 32px 0 14px;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--text-color);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .card-title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-color);
+      }
+
+      .card-meta {
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+
+      .card-meta code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11.5px;
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border);
+      }
+
+      .card-desc {
+        margin: 0;
+        font-size: 13px;
+        color: var(--text-secondary);
+        flex: 1;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 6px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 13px;
+        border-radius: 10px;
+        font-size: 12.5px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid var(--border);
+        background: var(--bg-color);
+        color: var(--text-color);
+        transition: background-color 0.15s ease, opacity 0.15s ease;
+      }
+
+      .btn:hover {
+        background: var(--hover-bg);
+      }
+
+      .btn-primary {
+        background: var(--text-color);
+        color: var(--bg-color);
+        border-color: var(--text-color);
+      }
+
+      .btn-primary:hover {
+        background: var(--text-color);
+        opacity: 0.88;
+      }
+
+      footer {
+        margin-top: 40px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        font-size: 12px;
+        color: var(--text-secondary);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      footer a {
+        color: inherit;
+      }
+    </style>
   </head>
   <body>
     <div class="container">
       <header>
+        <div class="brand-row">
+          <img class="brand-logo" src="https://style.uwebly.com/favicon.svg" width="34" height="34" alt="Logo resmi Bmdu Studio" />
+          <h1>Bmdu Studio Legal &amp; Rules CDN</h1>
+        </div>
         <p class="subtitle">
-          Single Source of Truth untuk dokumen Terms of Service, Kebijakan
-          Privasi, dan Regulasi Ekosistem Bmdu.
+          <strong>bmdu-rules.uwebly.com</strong> adalah Single Source of Truth resmi milik Bmdu Studio untuk Terms of Service, Kebijakan Privasi (UU PDP), dan standar komunitas ekosistem Uwebly, UMessage, Velora AI, serta Barticle.
         </p>
       </header>
 
-      <div class="grid">
-        <!-- Uwebly Terms -->
-        <div class="card">
-          <h2 class="card-title">
-            Syarat &amp; Ketentuan Penggunaan Platform Uwebly
-          </h2>
+      <main>
+        <section aria-labelledby="section-core-docs">
+          <h2 id="section-core-docs" class="section-title">Dokumen Kebijakan Platform Utama</h2>
+          <div class="grid">
+            <!-- Uwebly Terms -->
+            <article class="card">
+              <h3 class="card-title">
+                Syarat &amp; Ketentuan Penggunaan Platform Uwebly
+              </h3>
           <div class="card-meta">
-            File: <code>uwebly.md</code> • Versi: 6.4 • Regulasi Ekosistem
+            File: <code>uwebly.md</code> • Versi: 6.5.0 • Regulasi Ekosistem
           </div>
           <p class="card-desc">
-            Aturan menyeluruh mencakup kepatuhan akun, Posd, UMessage, Uwebly
-            Ads, verifikasi badge, Deezer music, dan standar komunitas.
+            Aturan menyeluruh mencakup kepatuhan akun, Posd, Scrolls, UMessage,
+            Uwebly Ads, verifikasi badge, Deezer music, dan standar komunitas.
           </p>
           <div class="actions">
             <a
               class="btn btn-primary"
-              href="/uwebly.md"
+              href="./uwebly.md"
               target="_blank"
-              rel="noopener"
-              >Buka Raw Markdown</a
+              rel="noopener noreferrer"
+              >Buka Raw Markdown Uwebly</a
             >
             <a
               class="btn"
               href="https://faq.uwebly.com/terms/uwebly-terms"
               target="_blank"
-              rel="noopener"
-              >Baca di Help Center ↗</a
+              rel="noopener noreferrer"
+              >Baca di Help Center</a
             >
           </div>
-        </div>
+        </article>
 
         <!-- UMessage Terms -->
-        <div class="card">
-          <h2 class="card-title">
+        <article class="card">
+          <h3 class="card-title">
             Ketentuan Layanan &amp; Kebijakan Privasi UMessage
-          </h2>
+          </h3>
           <div class="card-meta">
-            File: <code>umessage.md</code> • Versi: 1.3.0 • E2EE &amp; Data
-            Security
+            File: <code>umessage.md</code> • Versi: 1.4.10 / 2.7.42 • E2EE &amp;
+            Data Security
           </div>
           <p class="card-desc">
-            Kebijakan khusus komunikasi instan terenkripsi (TweetNaCl), brankas
-            kunci (Key Vault), panggilan suara/video, stiker kustom &amp;
-            favorit lokal, polling, mention grup, retensi
-            media.
+            Kebijakan khusus komunikasi instan terenkripsi (TweetNaCl), Key
+            Vault, panggilan suara/video, stiker kustom &amp; favorit lokal,
+            draft lokal, polling berbatas waktu, mention grup, dan retensi media.
           </p>
           <div class="actions">
             <a
               class="btn btn-primary"
-              href="/umessage.md"
+              href="./umessage.md"
               target="_blank"
-              rel="noopener"
-              >Buka Raw Markdown</a
+              rel="noopener noreferrer"
+              >Buka Raw Markdown UMessage</a
             >
             <a
               class="btn"
               href="https://faq.uwebly.com/terms/umessage-terms"
               target="_blank"
-              rel="noopener"
-              >Baca di Help Center ↗</a
+              rel="noopener noreferrer"
+              >Baca di Help Center</a
             >
           </div>
-        </div>
+        </article>
 
         <!-- Velora AI Terms & Privacy -->
-        <div class="card">
-          <h2 class="card-title">
+        <article class="card">
+          <h3 class="card-title">
             Syarat Layanan &amp; Kebijakan Privasi Velora AI
-          </h2>
+          </h3>
           <div class="card-meta">
-            File: <code>velora.md</code> (atau <code>velora-terms.md</code> &amp; <code>velora-privacy.md</code>) • Versi: 1.2.0 • AI Governance
+            File: <code>velora.md</code> (atau <code>velora-terms.md</code>
+            &amp; <code>velora-privacy.md</code>) • Versi: 1.2.0 • AI Governance
           </div>
           <p class="card-desc">
-            Regulasi model AI, etika prompt, disclaimer halusinasi probabilistik, proteksi data tanpa pelatihan publik, dan mode Guest/Member.
+            Regulasi model AI, etika prompt, disclaimer halusinasi
+            probabilistik, proteksi data tanpa pelatihan publik, dan mode
+            Guest/Member.
           </p>
           <div class="actions">
             <a
               class="btn btn-primary"
-              href="/velora.md"
+              href="./velora.md"
               target="_blank"
-              rel="noopener"
-              >Buka Raw Markdown</a
+              rel="noopener noreferrer"
+              >Buka Raw Markdown Velora</a
             >
             <a
               class="btn"
-              href="/velora-terms.md"
+              href="./velora-terms.md"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               >Terms Saja</a
             >
             <a
               class="btn"
-              href="/velora-privacy.md"
+              href="./velora-privacy.md"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               >Privacy Saja</a
             >
           </div>
-        </div>
+        </article>
 
-        <!-- Velora Help & FAQ -->
-        <div class="card">
-          <h2 class="card-title">
-            Pusat Bantuan &amp; Panduan Fitur Velora
-          </h2>
+        <!-- Velora Help & Guidelines -->
+        <article class="card">
+          <h3 class="card-title">Panduan Penggunaan &amp; Tips Velora AI</h3>
           <div class="card-meta">
-            File: <code>velora-help.md</code> • Feature Manual &amp; FAQ
+            File: <code>velora-help.md</code> • Dokumentasi Pengguna
           </div>
           <p class="card-desc">
-            Panduan lengkap arena Velora Talk multi-karakter, sutradara adegan prompt, Google Calendar sync, kanvas Pocket Keuangan, dan penyelesaian error 429.
+            Instruksi praktis cara berinteraksi dengan Velora AI, fitur suara &amp;
+            Voice Persona, penggunaan konteks memori aman, dan FAQ asisten.
           </p>
           <div class="actions">
             <a
               class="btn btn-primary"
-              href="/velora-help.md"
+              href="./velora-help.md"
               target="_blank"
-              rel="noopener"
-              >Buka Raw Markdown</a
+              rel="noopener noreferrer"
+              >Buka Panduan Velora</a
             >
             <a
               class="btn"
-              href="https://velora.uwebly.com/help"
+              href="https://faq.uwebly.com/terms/velora-help"
               target="_blank"
-              rel="noopener"
-              >Buka di Velora ↗</a
+              rel="noopener noreferrer"
+              >Baca di Help Center</a
             >
           </div>
-        </div>
-
-        <!-- BMDU Studio Umbrella Legal -->
-        <div class="card">
-          <h2 class="card-title">
-            Payung Hukum &amp; Kebijakan Privasi BMDU Studio
-          </h2>
-          <div class="card-meta">
-            Files: <code>bmdu-terms.md</code> &amp; <code>bmdu-privacy.md</code> • Versi: 2.0 • UU PDP No. 27/2022
-          </div>
-          <p class="card-desc">
-            Perjanjian payung hukum korporat BMDU Studio (Binary Mind, Digital Universe), satu identitas akun ekosistem (SSO), kepatuhan privasi data PDP, dan hak kekayaan intelektual studio.
-          </p>
-          <div class="actions">
-            <a
-              class="btn btn-primary"
-              href="/bmdu-terms.md"
-              target="_blank"
-              rel="noopener"
-              >BMDU Terms</a
-            >
-            <a
-              class="btn"
-              href="/bmdu-privacy.md"
-              target="_blank"
-              rel="noopener"
-              >BMDU Privacy</a
-            >
-            <a
-              class="btn"
-              href="https://bmdu.uwebly.com/terms"
-              target="_blank"
-              rel="noopener"
-              >Buka di BMDU Portal ↗</a
-            >
-          </div>
-        </div>
-
-        <!-- Barticle Publishing Platform Rules -->
-        <div class="card">
-          <h2 class="card-title">
-            Syarat &amp; Kebijakan Privasi Penulis Barticle
-          </h2>
-          <div class="card-meta">
-            Files: <code>barticle-terms.md</code> &amp; <code>barticle-privacy.md</code> • Versi: 1.0 • Publishing &amp; Blog
-          </div>
-          <p class="card-desc">
-            Aturan khusus platform artikel panjang: hak cipta 100% milik penulis, program kurasi Editorial Spotlight, larangan keras plagiarisme &amp; spam AI slop, serta integritas upvote/downvote.
-          </p>
-          <div class="actions">
-            <a
-              class="btn btn-primary"
-              href="/barticle-terms.md"
-              target="_blank"
-              rel="noopener"
-              >Barticle Terms</a
-            >
-            <a
-              class="btn"
-              href="/barticle-privacy.md"
-              target="_blank"
-              rel="noopener"
-              >Barticle Privacy</a
-            >
-            <a
-              class="btn"
-              href="https://barticle.uwebly.com/terms"
-              target="_blank"
-              rel="noopener"
-              >Buka di Barticle ↗</a
-            >
-          </div>
-        </div>
+        </article>
       </div>
+      </section>
 
-      <h3 class="section-title">Contoh Pemanggilan CDN (Cross-Origin Ready)</h3>
-      <p class="subtitle" style="margin-bottom: 0.75rem">
-        Header <code>Access-Control-Allow-Origin: *</code> telah diaktifkan,
-        siap di-fetch langsung oleh frontend web apapun di ekosistem:
-      </p>
-      <pre><code>// Mengambil dokumen legal langsung dari frontend
-const response = await fetch('https://bmdu-rules.uwebly.com/uwebly.md');
-const markdownContent = await response.text();
+      <section aria-labelledby="section-ecosystem-docs">
+      <h2 id="section-ecosystem-docs" class="section-title">Dokumen Kebijakan Barticle &amp; Ekosistem Bmdu</h2>
 
-// Atau dokumen UMessage:
-// https://bmdu-rules.uwebly.com/umessage.md</code></pre>
+      <div class="grid">
+        <!-- Barticle Terms -->
+        <article class="card">
+          <h3 class="card-title">Syarat &amp; Ketentuan Penggunaan Barticle</h3>
+          <div class="card-meta">
+            File: <code>barticle-terms.md</code> • Versi: 1.0 • Layanan
+            Barticle
+          </div>
+          <p class="card-desc">
+            Kebijakan konten artikel panjang, hak kekayaan intelektual (HAKI),
+            komentar pembaca, interaksi, serta larangan spam di platform
+            Barticle.
+          </p>
+          <div class="actions">
+            <a
+              class="btn btn-primary"
+              href="./barticle-terms.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Buka Terms Barticle</a
+            >
+            <a
+              class="btn"
+              href="https://faq.uwebly.com/terms/barticle-terms"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Baca di Help Center</a
+            >
+          </div>
+        </article>
+
+        <!-- Barticle Privacy -->
+        <article class="card">
+          <h3 class="card-title">Kebijakan Privasi Platform Barticle</h3>
+          <div class="card-meta">
+            File: <code>barticle-privacy.md</code> • Versi: 1.0 • Privasi &amp;
+            Cookies
+          </div>
+          <p class="card-desc">
+            Tata cara pengumpulan data interaksi pembaca, analitik kunjungan
+            artikel, dan keamanan sesi pembaca Barticle oleh Bmdu Studio.
+          </p>
+          <div class="actions">
+            <a
+              class="btn btn-primary"
+              href="./barticle-privacy.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Buka Privasi Barticle</a
+            >
+            <a
+              class="btn"
+              href="https://faq.uwebly.com/terms/barticle-privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Baca di Help Center</a
+            >
+          </div>
+        </article>
+
+        <!-- Bmdu Global Terms -->
+        <article class="card">
+          <h3 class="card-title">Ketentuan Layanan Ekosistem Bmdu</h3>
+          <div class="card-meta">
+            File: <code>bmdu-terms.md</code> • Versi: 1.0 • Regulasi Payung
+          </div>
+          <p class="card-desc">
+            Peraturan umum tingkat ekosistem (Single Identity, pelanggaran
+            lintas platform, hak cipta, dan batasan tanggung jawab hukum).
+          </p>
+          <div class="actions">
+            <a
+              class="btn btn-primary"
+              href="./bmdu-terms.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Buka Terms Ekosistem Bmdu</a
+            >
+            <a
+              class="btn"
+              href="https://faq.uwebly.com/terms/bmdu-terms"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Baca di Help Center</a
+            >
+          </div>
+        </article>
+
+        <!-- Bmdu Global Privacy -->
+        <article class="card">
+          <h3 class="card-title">Kebijakan Privasi Ekosistem Bmdu</h3>
+          <div class="card-meta">
+            File: <code>bmdu-privacy.md</code> • Versi: 1.0 • Perlindungan Data
+            (UU PDP)
+          </div>
+          <p class="card-desc">
+            Prinsip keterpaduan data antar aplikasi Bmdu (Uwebly, UMessage,
+            Barticle, Velora) tanpa penjualan data kepada pengiklan pihak ketiga.
+          </p>
+          <div class="actions">
+            <a
+              class="btn btn-primary"
+              href="./bmdu-privacy.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Buka Privasi Ekosistem Bmdu</a
+            >
+            <a
+              class="btn"
+              href="https://faq.uwebly.com/terms/bmdu-privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Baca di Help Center</a
+            >
+          </div>
+        </article>
+      </div>
+      </section>
+      </main>
+
+      <footer>
+        <span>Bmdu Studio Legal &amp; Rules CDN (<a href="https://style.uwebly.com/">Uwebly Style</a>)</span>
+        <span>Single Source of Truth untuk seluruh layanan ekosistem Bmdu</span>
+      </footer>
     </div>
   </body>
 </html>

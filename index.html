@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Uwebly Style - .Style</title>
+    <title>Uwebly Style — Bmdu Studio Design System &amp; CSS/JS CDN</title>
     <meta
       name="description"
-      content="Official design tokens, stylesheets, and UI components library for Uwebly."
+      content="Sistem desain resmi Bmdu Studio: token warna light/dark/color-blind, arsitektur squircle 40%, komponen UI zero-shadow, serta CDN CSS 50 KB dan JS v3.2.0."
     />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta name="author" content="UFauzan — Bmdu Studio" />
+    <link rel="canonical" href="https://style.uwebly.com/" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt AI Guide" href="https://style.uwebly.com/llms.txt" />
 
     <!-- Favicons & App Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-    <!-- Google Fonts Preconnect for Performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <!-- Theme Color & Color Scheme -->
     <meta name="color-scheme" content="light dark" />
@@ -25,15 +25,118 @@
 
     <!-- Open Graph Meta Tags -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Uwebly Style — Design System" />
+    <meta property="og:site_name" content="Uwebly Style" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content="https://style.uwebly.com/" />
+    <meta property="og:title" content="Uwebly Style — Bmdu Studio Design System &amp; CSS/JS CDN" />
     <meta
       property="og:description"
-      content="Official design tokens, stylesheets, and UI components library for Uwebly."
+      content="Token desain murni, CSS 50.26 KB tanpa Tailwind, JS companion 15.63 KB, deklarasi TypeScript, dan standar UI zero-shadow Bmdu Studio."
     />
-    <meta property="og:image" content="/apple-touch-icon.png" />
+    <meta property="og:image" content="https://style.uwebly.com/apple-touch-icon.png" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Uwebly Style — Bmdu Studio Design System &amp; CSS/JS CDN" />
+    <meta
+      name="twitter:description"
+      content="Token desain, komponen UI zero-shadow, squircle 40%, dan aset CDN CSS/JS resmi untuk Uwebly, UMessage, dan Velora."
+    />
+    <meta name="twitter:image" content="https://style.uwebly.com/apple-touch-icon.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Bmdu Studio",
+            "url": "https://uwebly.com",
+            "founder": {
+              "@type": "Person",
+              "name": "UFauzan"
+            },
+            "sameAs": [
+              "https://style.uwebly.com/",
+              "https://bmdu-rules.uwebly.com/",
+              "https://umessage.uwebly.com",
+              "https://velora.uwebly.com"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "name": "Uwebly Style",
+            "url": "https://style.uwebly.com/",
+            "inLanguage": "id"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Uwebly Style",
+            "version": "3.2.0",
+            "description": "Design tokens CSS, flat zero-shadow UI components (uwebly3.min.css), interactive vanilla JS companion (uwebly.min.js), and TypeScript declarations (uwebly.d.ts).",
+            "url": "https://style.uwebly.com/",
+            "downloadUrl": "https://style.uwebly.com/uwebly3.min.css",
+            "programmingLanguage": ["CSS", "JavaScript", "TypeScript"],
+            "author": {
+              "@type": "Organization",
+              "name": "Bmdu Studio"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Bagaimana cara memasang Uwebly Style CSS dan JS via CDN?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Tambahkan tag link stylesheet ke https://style.uwebly.com/uwebly3.min.css (50.26 KB murni tanpa Tailwind) dan script defer ke https://style.uwebly.com/uwebly.min.js (15.63 KB) lengkap dengan atribut integrity SHA-384 di dalam HTML Anda."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Mengapa Bmdu Studio memakai avatar squircle 40% dan arsitektur zero-shadow?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Bmdu Studio menetapkan border-radius 40% (--radius-avatar) agar foto profil tetap simetris tanpa memotong sudut subjek seperti lingkaran 50%, sementara arsitektur tanpa box-shadow menjaga pemisahan visual tetap tegas melalui 1px solid var(--border) yang hemat GPU."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Apa perbedaan domain style.uwebly.com dan bmdu-rules.uwebly.com?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Keduanya dikelola dari satu repositori Uwebly-Style dengan peran terpisah: style.uwebly.com mendistribusikan token desain, CSS/JS CDN, tipe TypeScript, dan panduan llms.txt, sedangkan bmdu-rules.uwebly.com menyajikan 10 dokumen Terms dan Privacy Markdown resmi."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Tema warna apa saja yang didukung oleh Uwebly Style v3.2.0?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Uwebly Style mendukung empat tema bawaan melalui atribut data-theme pada root HTML: light, dark, color-blind, dan color-blind-dark dengan palet kontras tinggi."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <noscript>
+      <main style="max-width:960px;margin:0 auto;padding:32px 20px;font-family:sans-serif;line-height:1.6;">
+        <h1>The Design Language of Bmdu Studio (Uwebly Style v3.2.0)</h1>
+        <p>
+          <strong>Uwebly Style</strong> adalah sistem desain resmi milik <strong>Bmdu Studio</strong> untuk Uwebly, UMessage, Velora, dan Barticle. Bundle produksi mendistribusikan CSS murni bebas Tailwind (<code>uwebly3.min.css</code>, 50.26 KB), companion JS interaktif (<code>uwebly.min.js</code>, 15.63 KB), deklarasi TypeScript (<code>uwebly.d.ts</code>), dan dokumentasi AI di <a href="/llms.txt">/llms.txt</a>.
+        </p>
+        <h2>Dokumen Legal &amp; Subdomain Terkait</h2>
+        <p>
+          Seluruh Terms of Service dan Kebijakan Privasi ekosistem Bmdu diterbitkan dari repositori yang sama melalui domain khusus <a href="https://bmdu-rules.uwebly.com/">bmdu-rules.uwebly.com</a>.
+        </p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

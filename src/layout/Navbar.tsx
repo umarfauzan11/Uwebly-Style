@@ -1,6 +1,13 @@
+import type { Dispatch, SetStateAction } from 'react'
 import { SunIcon, MoonIcon, EyeIcon } from '../icons'
+import type { UweblyTheme } from '../types/uwebly'
 
-export function Navbar({ theme, setTheme }) {
+interface NavbarProps {
+  theme: UweblyTheme
+  setTheme: Dispatch<SetStateAction<UweblyTheme>>
+}
+
+export function Navbar({ theme, setTheme }: NavbarProps) {
   const isDark = theme === 'dark' || theme === 'color-blind-dark'
   const isColorBlind = theme === 'color-blind' || theme === 'color-blind-dark'
 
@@ -44,7 +51,7 @@ export function Navbar({ theme, setTheme }) {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-bold text-md text-text-main">
+              <span className="font-bold text-base text-text-main">
                 .Style
               </span>
             </div>
@@ -53,7 +60,7 @@ export function Navbar({ theme, setTheme }) {
 
         <div className="flex items-center gap-2 sm:gap-2.5">
           <span className="px-2 py-0.5 text-[10px] font-bold rounded-md bg-input text-text-sec border border-border">
-            v3.1.0
+            v3.2.0
           </span>
 
           {/* Theme Switcher: Light/Dark + Color-Blind Accessibility */}

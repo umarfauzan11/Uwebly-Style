@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * scripts/sync-rules.mjs
- * Syncs terms and policy markdown files from Uwebly repo into public/rules/
- * Supports local relative path with fallback to GitHub raw repository.
+ * Single Source of Truth validator for public/rules/ legal documents.
+ * Ensures all markdown files are valid (never overwritten by external stubs)
+ * and verifies relative link integrity in public/rules/index.html.
  */
 
 import fs from 'node:fs';
@@ -12,83 +13,73 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '..');
+const rulesDir = path.join(projectRoot, 'public', 'rules');
+const indexHtmlPath = path.join(rulesDir, 'index.html');
 
-const TARGET_DIR = path.join(projectRoot, 'public', 'rules');
-const LOCAL_UWEBLY_TERMS = path.resolve(projectRoot, '..', 'Uwebly', 'src', 'content', 'terms');
-const REMOTE_RAW_BASE = 'https://raw.githubusercontent.com/ufauzan/Uwebly/main/src/content/terms';
-
-const RULES_FILES = [
-  { filename: 'uwebly.md', title: 'Uwebly Terms of Service' },
-  { filename: 'umessage.md', title: 'UMessage Terms & Privacy Policy' },
+const EXPECTED_RULES = [
+  'uwebly.md',
+  'umessage.md',
+  'velora.md',
+  'velora-terms.md',
+  'velora-privacy.md',
+  'velora-help.md',
+  'barticle-terms.md',
+  'barticle-privacy.md',
+  'bmdu-terms.md',
+  'bmdu-privacy.md',
 ];
 
-if (!fs.existsSync(TARGET_DIR)) {
-  fs.mkdirSync(TARGET_DIR, { recursive: true });
-}
+const MIN_VALID_BYTES = 300;
+const FORBIDDEN_STUB_MARKER = 'data moved to https://bmdu-rules.uwebly.com/';
 
-async function fetchRemoteFile(url) {
-  try {
-    const res = await fetch(url, { headers: { 'User-Agent': 'bmdu-rules-sync' } });
-    if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
-    return await res.text();
-  } catch (err) {
-    return null;
+function main() {
+  console.log('[Bmdu Rules Check] Validating Single Source of Truth in public/rules/ ...');
+  let hasError = false;
+
+  if (!fs.existsSync(rulesDir)) {
+    console.error(`[ERROR] Missing rules directory: ${rulesDir}`);
+    process.exitCode = 1;
+    return;
   }
-}
 
-async function main() {
-  console.log('🔄 [Bmdu Rules Sync] Starting sync to public/rules/ ...');
-  let hasErrors = false;
-
-  for (const { filename, title } of RULES_FILES) {
-    const localSource = path.join(LOCAL_UWEBLY_TERMS, filename);
-    const targetFile = path.join(TARGET_DIR, filename);
-    let content = null;
-    let sourceUsed = '';
-
-    // 1. Try local repository first
-    if (fs.existsSync(localSource)) {
-      try {
-        content = fs.readFileSync(localSource, 'utf8');
-        sourceUsed = `Local (${localSource})`;
-      } catch (err) {
-        console.warn(`⚠️ Failed reading local file ${localSource}: ${err.message}`);
-      }
-    }
-
-    // 2. Fallback to remote raw GitHub
-    if (!content) {
-      const remoteUrl = `${REMOTE_RAW_BASE}/${filename}`;
-      console.log(`🌐 Fetching ${filename} from GitHub: ${remoteUrl} ...`);
-      content = await fetchRemoteFile(remoteUrl);
-      if (content) {
-        sourceUsed = `Remote GitHub (${remoteUrl})`;
-      }
-    }
-
-    // 3. Fallback to existing target file if present
-    if (!content && fs.existsSync(targetFile)) {
-      console.log(`ℹ️ Retaining existing cached file for ${filename}`);
+  for (const filename of EXPECTED_RULES) {
+    const filePath = path.join(rulesDir, filename);
+    if (!fs.existsSync(filePath)) {
+      console.error(`[ERROR] Missing rule document: ${filename}`);
+      hasError = true;
       continue;
     }
 
-    if (content) {
-      fs.writeFileSync(targetFile, content, 'utf8');
-      console.log(`✅ Synced ${filename} (${title}) via ${sourceUsed}`);
+    const content = fs.readFileSync(filePath, 'utf8');
+    if (content.includes(FORBIDDEN_STUB_MARKER) || Buffer.byteLength(content, 'utf8') < MIN_VALID_BYTES) {
+      console.error(`[ERROR] Rule document appears to be a stub or truncated: ${filename}`);
+      hasError = true;
+      continue;
+    }
+
+    console.log(`[OK] Verified ${filename} (${Buffer.byteLength(content, 'utf8')} bytes)`);
+  }
+
+  if (!fs.existsSync(indexHtmlPath)) {
+    console.error('[ERROR] Missing public/rules/index.html');
+    hasError = true;
+  } else {
+    const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+    const badRootLinks = indexHtml.match(/href=["']\/[a-z0-9_-]+\.md["']/gi) || [];
+    if (badRootLinks.length > 0) {
+      console.error(`[ERROR] Root-relative .md links found in rules/index.html (use ./ instead): ${badRootLinks.join(', ')}`);
+      hasError = true;
     } else {
-      console.error(`❌ Could not fetch or find ${filename}!`);
-      hasErrors = true;
+      console.log('[OK] Verified public/rules/index.html relative links');
     }
   }
 
-  if (hasErrors) {
-    console.warn('⚠️ Some rules files could not be synced.');
+  if (hasError) {
+    console.error('[Bmdu Rules Check] Validation failed.');
+    process.exitCode = 1;
   } else {
-    console.log('🎉 [Bmdu Rules Sync] All rules synced successfully to public/rules/');
+    console.log('[Bmdu Rules Check] All legal documents verified.');
   }
 }
 
-main().catch((err) => {
-  console.error('Fatal error syncing rules:', err);
-  process.exit(0); // Exit cleanly to avoid breaking Netlify build
-});
+main();

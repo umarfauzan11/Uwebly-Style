@@ -1,6 +1,6 @@
 # Syarat & Ketentuan Penggunaan Platform Uwebly
 
-*Terakhir Diperbarui: 20 November 2026 • Versi: 6.4*
+*Terakhir Diperbarui: 30 Desember 2026 • Versi: 6.5.0*
 
 Selamat datang di **Uwebly**. Halaman ini berisi syarat, ketentuan, serta kebijakan lengkap yang mengatur penggunaan seluruh layanan dan fitur yang tersedia di platform Uwebly (`uwebly.com`). Dengan mengakses atau menggunakan platform ini, Anda setuju untuk mematuhi dan terikat oleh peraturan berikut.
 
@@ -60,7 +60,7 @@ Uwebly adalah Platform yang dirancang untuk mendukung para kreator digital dalam
    - **Image**: Mendukung berkas gambar resolusi tinggi (JPEG, PNG, WebP).
    - **Video**: Video kreatif dengan pemutaran adaptif (*HLS streaming*).
    - **Text**: Artikel, puisi, catatan kreator, dan pemikiran tertulis.
-2. **Komentar & Interaksi**: Pengguna dapat memberikan apresiasi Love, menyimpan postingan ke Bookmark, dan berdiskusi di kolom komentar. Akun dalam mode *Just UMessage* dibatasi dari mengirim komentar demi privasi.
+2. **Komentar, Feed Algoritma & Interaksi**: Pengguna dapat memberikan apresiasi Love, menyimpan postingan ke Bookmark, memilih tab umpan (*Untuk Anda* & *Mengikuti* pada **Scrolls**), memberikan sinyal umpan balik *Tidak tertarik* untuk menyesuaikan rekomendasi konten, dan berdiskusi di kolom komentar. Akun dalam mode *Just UMessage* dibatasi dari mengirim komentar demi privasi.
 
 ---
 
@@ -90,8 +90,8 @@ Uwebly adalah Platform yang dirancang untuk mendukung para kreator digital dalam
 
 ## 8. Lencana & Verifikasi Akun (Badges)
 
-1. **Blue Badge**: Diberikan kepada kreator terverifikasi, tokoh publik, atau brand terdaftar yang memenuhi syarat keaslian identitas.
-2. **Max Badge**: Diberikan kepada kontributor terpilih dan anggota premium ekosistem Uwebly.
+1. **Blue Badge**: Diberikan kepada kreator terverifikasi, tokoh publik, atau brand terdaftar yang memenuhi syarat keaslian identitas dan pencapaian kreator.
+2. **Max Badge**: Diberikan kepada kontributor terpilih dan anggota tingkat tertinggi di ekosistem Uwebly (ketika Max Badge aktif, tampilan lencana otomatis menggunakan tingkatan tertinggi tersebut).
 3. Akun dalam mode *Just UMessage* tidak memenuhi syarat untuk pengajuan lencana verifikasi publik.
 
 Untuk lebih lanjut, dapat dibaca di sini : [Ketentuan Badge](/badges).
